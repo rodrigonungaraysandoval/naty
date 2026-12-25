@@ -5,7 +5,7 @@
 
 ## Estado general
 - **Preparación del proyecto:** documentación base lista (2026-12-25). Aún no hay código. Repositorio Git inicializado (ramas `main` y `develop`, sin remoto).
-- Fase 0 — Prototipo estático: **CONSTRUIDO, EN VALIDACIÓN** (2026-12-25), fusionado en `develop`. Con datos provisionales. Publicación en GitHub Pages por `.github/workflows/pages.yml` (desde `main` y `develop`; remoto `rodrigonungaraysandoval/naty`). Falta activar Pages (Settings → Pages → Source: GitHub Actions), permitir `develop` en el entorno `github-pages`, probarlo en celular real y que Naty lo valide.
+- Fase 0 — Prototipo estático: **CONSTRUIDO, EN VALIDACIÓN** (2026-12-25), fusionado en `develop`. Con datos provisionales. Publicación en GitHub Pages por `.github/workflows/pages.yml` (desde `main` y `develop`; remoto `rodrigonungaraysandoval/naty`). **Publicado y verificado el 2026-12-25 en https://rodrigonungaraysandoval.github.io/naty/** (la prueba de navegador pasó también en el sitio real, con HTTPS, subcarpeta y modo sin conexión). El entorno `github-pages` solo permite desplegar desde `develop`: al fusionar a `main`, agregar también `main` en Settings → Environments. Falta probarlo en celular real (Android/iPhone), correr Lighthouse y que Naty lo valide.
 - Fases 1–10: no iniciadas.
 
 ### Decisiones abiertas
