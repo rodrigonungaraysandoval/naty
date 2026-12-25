@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi pedido · Manj-AR</title>
+  <meta name="description" content="Manj-AR: ensaladas, postres y bebidas. Comida con pasión, comida con corazón. Prototipo (datos de ejemplo).">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Manj-AR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="carrito">
+<div class="demo-banner">Prototipo de demostración · datos y precios de ejemplo</div>
+<header id="app-header"></header>
+<main class="container py-3">
+  <h1 class="h4 mb-3">Mi pedido</h1>
+  <div id="items"></div>
+  <div id="resumen" class="d-none">
+    <div class="d-flex justify-content-between fw-bold fs-5 my-3"><span>Total</span><span id="total"></span></div>
+    <p class="small mb-3"><i class="fas fa-leaf text-success me-1" aria-hidden="true"></i><span id="sello-aviso"></span></p>
+    <label for="nombre" class="form-label">Tu nombre</label>
+    <input id="nombre" class="form-control mb-2" maxlength="60" autocomplete="name">
+    <label for="nota" class="form-label">Nota (aderezo, indicaciones…)</label>
+    <textarea id="nota" class="form-control mb-3" rows="2" maxlength="200"></textarea>
+    <button id="confirmar" class="btn btn-primary w-100 py-2" type="button"><i class="fab fa-whatsapp me-1" aria-hidden="true"></i>Enviar mi pedido por WhatsApp</button>
+    <p class="small text-muted mt-2">Prototipo: el pedido solo se guarda en tu dispositivo. Pagas al recoger en el puesto. (Pedido anticipado por confirmar con Naty.)</p>
+  </div>
+  <h2 class="h5 mt-4 d-none" id="hist-title">Mis pedidos (simulados)</h2>
+  <ul class="list-group" id="historial"></ul>
+</main>
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,14 +1,16 @@
-# naty — PWA para negocio emprendedor
+# naty — PWA para el negocio de Naty: Manj-AR
 
-> Nombre de trabajo: `naty` (nombre de la carpeta). El nombre comercial, el giro y el dominio
-> **aún no están definidos** (`[DEFINIR]`); actualizar este archivo cuando se decidan.
+> `naty` es el nombre de la carpeta/repositorio. El negocio de Naty se llama **Manj-AR** (lema: *Comida con
+> pasión, comida con corazón*); giro **comida** (ensaladas, postres, bebidas) para universitarios, vendida en el
+> pasillo emprendedor de la DCEA GTO. Modelo de negocio en `docs/03_Modelo_de_Negocio_Manjar.md`. El dominio aún
+> no está definido (`[DEFINIR]`).
 
 ## Objetivo
 
-Progressive Web App (PWA) propia, con código y datos 100 % controlados por la dueña del negocio,
+Progressive Web App (PWA) propia, con código y datos 100 % controlados por Naty, dueña del negocio,
 para atender, fidelizar y comunicarse con sus clientes sin depender de plataformas de terceros.
 Crece por módulos: catálogo de productos/servicios, pedidos, citas (si aplica al giro), tarjeta de
-lealtad, notificaciones push y panel de administración. Usuaria principal: la dueña (perfil no
+lealtad, notificaciones push y panel de administración. Usuaria principal: Naty (administradora; perfil no
 técnico, usa el panel desde el celular). Clientes finales: uso predominante en celular
 (Android e iPhone).
 
@@ -55,6 +57,7 @@ naty/
 ├── storage/           # logs/, uploads/ (fuera de git)
 ├── tests/
 ├── docs/              # Documentos vivos (ver "Documentación base")
+├── brand/             # Marca: originales/ (entrega de Naty), limpios/ (transparencia real), archivo/ (logo v1)
 ├── mobile_app/        # Flutter (v2.0)
 ├── .env.example, composer.json
 ```
@@ -201,6 +204,11 @@ formularios web con cookie de sesión).
 - Rutas y caché del service worker **relativas**. Si se agrega un módulo nuevo, actualizar el
   caché de `sw.js` y la versión del caché en la misma tarea.
 - Cualquier cambio en la estructura de datos cacheada exige subir la versión del caché del SW.
+- Pruebas del prototipo: `node tests/e2e/prototipo-fase0.js [URL_BASE]` (Playwright del kit; por defecto sirve la
+  raíz del repo con `python -m http.server 8765`). Correrla tras cambios en `public/`.
+- El código de la app (HTML, JS, CSS, manifest) se sirve **red primero** con caché de respaldo; solo
+  librerías e íconos van caché primero. Evita mezclar HTML nuevo con JS viejo tras un despliegue
+  (hallazgo real en la Fase 0, 2026-12-25).
 
 ## Herramientas y patrones compartidos (dev-toolkit)
 
@@ -238,7 +246,7 @@ phpstan analyse           # Análisis estático (config del kit)
 3. **Cambios pequeños**, verificables e incrementales; un archivo o una capa por vez.
 4. **Migraciones/esquemas**: no modificar los existentes sin justificación técnica.
 5. **No borrar** archivos ni datos sin confirmación. Nunca `TRUNCATE` ni borrado masivo para
-   "limpiar" antes de una validación (también borra lo que la dueña haya creado); borrar solo las
+   "limpiar" antes de una validación (también borra lo que Naty haya creado); borrar solo las
    filas de prueba propias, con condición explícita.
 6. **Revisar el diff** después de cada tarea.
 7. **Pruebas**: crear o actualizar tests al agregar lógica; correr la suite tras cada bloque
@@ -271,7 +279,7 @@ PWA (`sw.js`, cola offline) → App Flutter (solo v2.0) → Pruebas y cierre.
 **Aún no definida.** Dominio/DNS, hosting con PHP + MySQL (compartido Apache/cPanel o VPS Linux),
 correo transaccional, y WhatsApp (en el MVP solo enlaces `wa.me`) se eligen antes de la Fase 6
 (el push real exige HTTPS en un dominio real) y a más tardar antes de la Fase 9. Requisito de
-negocio: dominio, hosting, repositorio y cuentas **a nombre de la dueña**.
+negocio: dominio, hosting, repositorio y cuentas **a nombre de Naty**.
 Al elegir proveedores, documentar aquí qué proveedor cubre cada función y las particularidades de
 configuración que cuesten tiempo (ver `patrones.md`, secciones de despliegue/servidores y correo; y
 el `CLAUDE.md` del proyecto anterior `eresinvitado` si se reutiliza el mismo stack). Avisar
@@ -283,8 +291,9 @@ Al comenzar cada sesión (hilo) de trabajo:
 
 1. Confirma que estás en la raíz del repositorio.
 2. Revisa el estado de Git sin modificar archivos (si el repositorio ya está inicializado).
-3. **Lee siempre, completos:** `docs/01_Concepto_General_del_Proyecto.md` (objetivos y alcance) y
-   `docs/02_Esquema_de_Trabajo_por_Fases.md` (fase actual y siguientes).
+3. **Lee siempre, completos:** `docs/01_Concepto_General_del_Proyecto.md` (objetivos y alcance),
+   `docs/02_Esquema_de_Trabajo_por_Fases.md` (fase actual y siguientes) y
+   `docs/03_Modelo_de_Negocio_Manjar.md` (cómo funciona realmente el negocio y qué sigue sin responder).
 4. Lee las secciones **más recientes** de `docs/estado-trabajo.md` (sección "Estado general" y las
    últimas sesiones), no todo el historial.
 5. Revisa los commits/cambios recientes. Si han pasado 15 días o más desde la última entrada de
@@ -299,9 +308,9 @@ Al comenzar cada sesión (hilo) de trabajo:
 
 - Cada fase se construye **de punta a punta** (datos → lógica → API → interfaz → PWA → pruebas),
   no como capas sueltas a medio terminar.
-- Los checkpoints son **capacidades de negocio verificables** ("la dueña ya puede crear un
+- Los checkpoints son **capacidades de negocio verificables** ("Naty ya puede crear un
   producto desde su celular"), no "ya escribí este archivo". Se marcan solo cuando se cumplen.
-- Una fase se cierra solo cuando, además de pasar las pruebas automatizadas, **la dueña/responsable
+- Una fase se cierra solo cuando, además de pasar las pruebas automatizadas, **Naty/responsable
   la valida manualmente** contra el sistema real (celular real). Si un checkpoint no se puede
   probar en su forma literal, se documenta la limitación y se decide con el responsable si el
   cierre queda parcial o se pospone.
@@ -318,8 +327,8 @@ Al comenzar cada sesión (hilo) de trabajo:
 - **Antes del primer despliegue real a producción** (Fase 9) y antes de hitos grandes posteriores,
   correr la **auditoría global exhaustiva** descrita en
   `docs/plantilla-inicio-proyecto-ia.md` §10; las revisiones puntuales por diff no la sustituyen.
-- Toda interfaz nueva sigue la identidad visual del proyecto (`docs/identidad-visual.md`, a crear
-  cuando se definan nombre, logo y colores).
+- Toda interfaz nueva sigue la identidad visual del proyecto (`docs/identidad-visual.md`: logo, paleta,
+  tipografía y reglas de contraste) — consultarla antes de introducir un color, fuente o estilo nuevo.
 
 ## Documentación base
 
@@ -332,10 +341,15 @@ Al comenzar cada sesión (hilo) de trabajo:
   qué fase estamos. Siempre actualizado.
 - `docs/estado-trabajo.md` — bitácora append-only de sesiones (qué se hizo, archivos, migraciones,
   pruebas, decisiones y su porqué, siguiente paso) con una sección "Estado general" al inicio.
+- `docs/03_Modelo_de_Negocio_Manjar.md` — modelo de negocio de Naty (menú, experiencia de compra, lealtad, control
+  de ventas, preguntas abiertas y su texto original). **Lectura obligatoria al iniciar cada sesión**; se actualiza
+  cuando Naty responda las preguntas o cambie el modelo.
 - `docs/plantilla-inicio-proyecto-ia.md` — **solo referencia** de la metodología de trabajo ya
   incorporada en este archivo; no hace falta leerla en cada sesión (salvo la §10, auditoría global
   previa a producción).
-- A crear cuando haga falta: `docs/api.md` (Fase 1), `docs/identidad-visual.md`,
-  `docs/guia_instalacion_iphone.md` (Fase 6), `docs/manual_usuaria.md` (Fase 8),
+- `docs/identidad-visual.md` — identidad gráfica de Manj-AR v2 (logo rediseñado, paleta verde/naranja, Fredoka +
+  Nunito, componentes). Documento operativo: se actualiza bajo pedido. Archivos de marca en `brand/` (ver
+  `brand/README.md`); el logo v1 está archivado en `brand/archivo/`.
+- A crear cuando haga falta: `docs/api.md` (Fase 1), `docs/guia_instalacion_iphone.md` (Fase 6), `docs/manual_usuaria.md` (Fase 8),
   `docs/despliegue.md` (Fase 9). Son documentos operativos: viven en su propio ciclo, no ligados al
   cierre de fase.

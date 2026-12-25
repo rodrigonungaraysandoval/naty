@@ -7,9 +7,13 @@
 > Convención de nombres: clases en PascalCase, archivos PHP con el nombre de la clase, tablas en snake_case plural.
 >
 > **Historial de ajustes al propio roadmap:**
+> - **2026-12-25 (modelo de negocio + marca v2):** Naty entregó el modelo de negocio (`03_Modelo_de_Negocio_Manjar.md`) y rediseñó el logotipo (5 variantes, limpiadas en `brand/`). Giro **comida confirmado**. El prototipo se rehízo con la marca v2, el menú real (ensaladas, postres, bebidas *próximamente*; precios provisionales), el registro por QR del puesto, la regla de lealtad real (registro = 1 sello; compra ≥ $50 = 1 sello; 8 sellos = producto o 50 %) y una vista de Naty con **corte del día**. Ajustes a fases futuras: **Fase 2** agrega aviso de privacidad pensado para universitarios (posibles menores) y registro con solo nombre + correo (+ cumpleaños opcional); **Fase 3** admite estado *próximamente* y aderezos; **Fase 4** se redefine como **registro de ventas y corte de caja** (el pedido anticipado queda *por confirmar* con Naty); **Fase 5** usa la regla real y el canje producto/50 %, más aviso de cumpleaños; **Fase 7 (Citas) se propone descartar**; el rol `colaborador` se evalúa si alguien más registra ventas.
+> - **2026-12-25 (noche, identidad):** Naty compartió el logo de **Manj-AR**; se genera `identidad-visual.md` (paleta extraída del logo, tipografía, reglas de contraste) y el prototipo de la Fase 0 se actualiza con la marca, textos y productos de ejemplo de comida. Cierra parte de los prerrequisitos de la Fase 0 (nombre, logo, colores); siguen pendientes el giro confirmado, las 3 funciones prioritarias y el logo en vector/transparente.
+> - **2026-12-25 (noche):** se agrega a la Fase 0 un QR de muestra en la tarjeta y la pantalla demo `escanear.html`, para que Naty vea el flujo de sellos con QR que se construye de verdad en la Fase 5 (códigos de cliente reales, escaneo con cámara y validación en servidor).
+> - **2026-12-25 (tarde):** la Fase 0 se construye con datos provisionales (negocio genérico, paleta rosa provisional) en vez de esperar las definiciones de Naty; así valida estructura, instalación y offline, y el contenido se cambia después en un solo punto. Bootstrap y FontAwesome se sirven locales (no por CDN) por el requisito offline.
 > - **2026-12-25:** revisión inicial contra el Concepto v0.1. Cambios: (1) la Fase 0 pasa a tener
 >   prerrequisitos de negocio (giro, nombre, 3 funciones prioritarias) porque sin ellos el prototipo
->   no se puede validar con la dueña; (2) el cierre de fase exige validación manual de la dueña,
+>   no se puede validar con Naty; (2) el cierre de fase exige validación manual de Naty,
 >   no solo pruebas en verde (§5); (3) la Fase 1 agrega el corredor de migraciones
 >   (`scripts/migrate.php` + tabla `migrations`) y la configuración de PHPStan del kit; (4) la
 >   Fase 2 agrega páginas legales y el consentimiento verificable con fecha (el registro los
@@ -73,26 +77,28 @@ Orden obligatorio de construcción de cada módulo:
 ### Fase 0 — Prototipo estático (GitHub Pages)
 **Objetivo:** validar diseño, instalación PWA y flujo con datos simulados. No se capturan datos reales.
 
-**Prerrequisitos de negocio (a definir con la dueña antes de empezar):** giro del negocio, nombre,
-logo y colores (o al menos una paleta provisional), las 3 funciones prioritarias y el canal de
+**Prerrequisitos de negocio (a definir con Naty antes de empezar):** giro del negocio, nombre,
+logo y colores (**nombre, logo y colores ya recibidos: Manj-AR**), las 3 funciones prioritarias y el canal de
 contacto (WhatsApp). Sin esto el prototipo se puede construir con contenido genérico, pero la
-validación del diseño por la dueña no tendría sentido. Estado: **pendiente** (ver `estado-trabajo.md`).
+validación del diseño por Naty no tendría sentido. Estado: **giro, nombre, logo (v2) y colores recibidos; modelo de negocio recibido (2026-12-25)**; siguen pendientes los **precios reales**, aderezos, horarios y URL de Instagram (ver preguntas abiertas en `03_Modelo_de_Negocio_Manjar.md` §9). El contenido provisional vive en `assets/js/config.js`, `assets/data/productos.json` y `manifest.json`.
 Nota: el repositorio de GitHub Pages debe ser público o plan que lo permita, y no debe contener
 datos reales de clientes (términos de GitHub).
 
 Archivos:
-- `public/index.html`, `public/catalogo.html`, `public/carrito.html`, `public/tarjeta.html`
+- `public/index.html`, `public/catalogo.html`, `public/carrito.html`, `public/registro.html` (registro con nombre, correo, cumpleaños opcional y consentimiento → sello de bienvenida), `public/tarjeta.html`, `public/escanear.html` (vista de Naty, demo: captura el monto de la compra, suma sello si ≥ $50, canje a los 8 sellos y **corte del día** contra efectivo; la lectura real con cámara es de la Fase 5)
 - `public/assets/css/app.css`
 - `public/assets/js/app.js`
 - `public/assets/js/api.js` (modo `mock` / `real`)
 - `public/assets/js/store.js` (carrito local con localStorage/IndexedDB)
+- `public/assets/js/config.js` (contenido provisional: nombre, WhatsApp, regla de lealtad), `public/assets/js/pages.js` (lógica por pantalla)
+- `public/assets/vendor/` (Bootstrap 5, FontAwesome 6 y `qrcode-generator` (MIT, para el QR de muestra) **locales**, para que funcionen sin conexión; no CDN)
 - `public/assets/data/productos.json` (datos de ejemplo)
 - `public/manifest.json`
 - `public/sw.js` (rutas **relativas**)
 - `public/offline.html`
-- `public/assets/icons/` (192, 512, maskable)
+- `public/assets/icons/` (192, 512, maskable, apple-touch), `public/assets/img/brand/` (logotipos webp) y `public/assets/fonts/` (Fredoka, Nunito locales); `tests/e2e/prototipo-fase0.js` (48 comprobaciones)
 
-**Checkpoint:** PWA instalable en Android e iPhone desde URL HTTPS; funciona sin conexión (catálogo cacheado); Lighthouse PWA aprobado; la dueña valida el diseño.
+**Checkpoint:** PWA instalable en Android e iPhone desde URL HTTPS; funciona sin conexión (catálogo cacheado); Lighthouse PWA aprobado; Naty valida el diseño.
 
 ---
 
@@ -166,6 +172,8 @@ Archivos:
 ---
 
 ### Fase 4 — Módulo Pedidos
+> **Ajuste 2026-12-25 (modelo de negocio):** Manj-AR vende hoy en el puesto, sin pedido anticipado. El primer valor de esta fase es el **registro de ventas por Naty y el corte del día** (total vs. caja chica; hoy simulado en `escanear.html`); el pedido anticipado desde el celular queda **por confirmar** con Naty (`03_…` §9, pregunta 3). Definir esto antes de construir.
+
 Archivos:
 - `database/migrations/004_pedidos.sql` (`pedidos`, `pedido_items`)
 - `app/Models/Pedido.php`, `app/Models/PedidoItem.php`
@@ -178,11 +186,13 @@ Archivos:
 - `public/assets/js/carrito.js`, `public/assets/js/cola_offline.js` (IndexedDB + reintento)
 - `tests/PedidoServiceTest.php`
 
-**Checkpoint:** un pedido se crea de punta a punta; los precios se recalculan en servidor (no se confía en el cliente); la dueña cambia el estado y el cliente lo ve; un pedido hecho sin conexión se envía al reconectar; enlace de WhatsApp con el resumen funciona.
+**Checkpoint:** un pedido se crea de punta a punta; los precios se recalculan en servidor (no se confía en el cliente); Naty cambia el estado y el cliente lo ve; un pedido hecho sin conexión se envía al reconectar; enlace de WhatsApp con el resumen funciona.
 
 ---
 
 ### Fase 5 — Módulo Lealtad
+> **Ajuste 2026-12-25 (modelo de negocio):** regla real: registro = 1 sello; compra ≥ $50 = 1 sello; 8 sellos = cualquier producto o 50 % en la siguiente compra (configurable). Registro con QR del puesto (nombre, correo; cumpleaños opcional). Incluye el canje y el aviso de cumpleaños. Falta decidir cómo se identifica el cliente al volver (`03_…` §9, pregunta 4).
+
 Archivos:
 - `database/migrations/005_lealtad.sql` (`lealtad_cuentas`, `lealtad_movimientos`)
 - `app/Models/LealtadCuenta.php`, `app/Models/LealtadMovimiento.php`
@@ -219,6 +229,8 @@ Archivos:
 ---
 
 ### Fase 7 — Módulo Citas/Reservas *(solo si aplica al giro)*
+> **Ajuste 2026-12-25:** con el giro confirmado (comida en puesto) se **propone descartar** esta fase; se retoma solo si Naty lo pide.
+
 Archivos:
 - `database/migrations/007_citas.sql` (`horarios`, `citas`, `dias_bloqueados`)
 - `app/Models/Cita.php`, `app/Models/Horario.php`
@@ -230,7 +242,7 @@ Archivos:
 - `public/assets/js/citas.js`
 - `tests/CitaServiceTest.php`
 
-**Checkpoint:** el cliente reserva en un horario libre; no es posible reservar dos veces el mismo horario (probado con concurrencia simulada); la dueña confirma o reprograma; recordatorio push enviado.
+**Checkpoint:** el cliente reserva en un horario libre; no es posible reservar dos veces el mismo horario (probado con concurrencia simulada); Naty confirma o reprograma; recordatorio push enviado.
 
 ---
 
@@ -241,10 +253,10 @@ Archivos:
 - `app/Views/admin/dashboard.php`
 - `app/Controllers/Web/ConfiguracionController.php`, `app/Views/admin/configuracion.php`
 - Ajustes de UX, accesibilidad y rendimiento (CSS/JS, imágenes optimizadas)
-- `docs/manual_usuaria.md` (guía corta para la dueña)
+- `docs/manual_usuaria.md` (guía corta para Naty)
 - Revisión de la superficie pública (página de inicio, pantalla de instalación/bienvenida) para que refleje solo lo realmente construido
 
-**Checkpoint:** la dueña completa un día de trabajo (catálogo, pedidos, lealtad, promoción) sin ayuda; Lighthouse: PWA instalable, Rendimiento ≥ 85, Accesibilidad ≥ 90; la superficie pública no promete nada que no exista.
+**Checkpoint:** Naty completa un día de trabajo (catálogo, pedidos, lealtad, promoción) sin ayuda; Lighthouse: PWA instalable, Rendimiento ≥ 85, Accesibilidad ≥ 90; la superficie pública no promete nada que no exista.
 
 ---
 
@@ -256,9 +268,9 @@ Archivos y tareas:
 - Configuración de `.env` de producción (fuera del directorio público)
 - **Auditoría global exhaustiva** (`plantilla-inicio-proyecto-ia.md` §10): módulos auditados por separado (autenticación, autorización/IDOR, superficies públicas y subida de archivos, panel admin, push/tareas programadas, frontend, resto del backend); hallazgos clasificados por severidad y si están vivos en producción; los altos se corrigen antes de publicar
 - Revisión de seguridad: `display_errors` apagado, permisos de carpetas, inyección SQL, XSS, CSRF, subida de archivos
-- Transferencia de titularidad: dominio, hosting y repositorio a nombre de la dueña
+- Transferencia de titularidad: dominio, hosting y repositorio a nombre de Naty
 
-**Checkpoint:** sitio en dominio propio con HTTPS; respaldo automático ejecutado y **restauración probada**; lista de seguridad completada; cuentas a nombre de la dueña.
+**Checkpoint:** sitio en dominio propio con HTTPS; respaldo automático ejecutado y **restauración probada**; lista de seguridad completada; cuentas a nombre de Naty.
 
 ---
 
@@ -295,13 +307,13 @@ Entrega: código completo + cómo probarlo + casos de error esperados.
 - [ ] Superficie pública revisada (no promete lo que no existe ni omite lo que sí)
 - [ ] Commit, fusión a `develop` y etiqueta de fase
 - [ ] Checkpoint de la fase verificado y registrado
-- [ ] **Validación manual de la dueña/responsable** contra el sistema real (quién validó qué queda anotado). Si un checkpoint no se pudo probar en su forma literal, se documenta y se decide si el cierre es parcial o se pospone
+- [ ] **Validación manual de Naty/responsable** contra el sistema real (quién validó qué queda anotado). Si un checkpoint no se pudo probar en su forma literal, se documenta y se decide si el cierre es parcial o se pospone
 
 ---
 
 ## 6. Resumen de dependencias entre fases
 `Fase 1 (base)` → `Fase 2 (auth)` → `Fase 3 (catálogo)` → `Fase 4 (pedidos)` → `Fase 5 (lealtad)` → `Fase 6 (push)` → `Fase 7 (citas, opcional)` → `Fase 8 (panel/pulido)` → `Fase 9 (producción)` → `Fase 10 (v2.0)`.
-La Fase 0 es independiente y puede hacerse antes o en paralelo con la Fase 1, pero debe estar validada por la dueña antes de la Fase 2 (define giro y prioridades). Dominio y hosting deben estar elegidos antes de la Fase 6.
+La Fase 0 es independiente y puede hacerse antes o en paralelo con la Fase 1, pero debe estar validada por Naty antes de la Fase 2 (define giro y prioridades). Dominio y hosting deben estar elegidos antes de la Fase 6.
 
 ---
 
@@ -311,18 +323,18 @@ La Fase 0 es independiente y puede hacerse antes o en paralelo con la Fase 1, pe
 - Elección de dominio, hosting y correo transaccional (documentar en `CLAUDE.md`, "Infraestructura externa").
 - Mecanismo de sesión de la API (JWT vs. token opaco): se decide en la Fase 2.
 - Formato exacto del objeto `error` de la API: se confirma en la Fase 1.
-- Métricas de éxito del MVP (`[N]`, `[X]` del Concepto §7): pendientes de definir con la dueña.
+- Métricas de éxito del MVP (`[N]`, `[X]` del Concepto §7): pendientes de definir con Naty.
 - Todo lo de v2.0 (Concepto §3): pagos, Flutter, IA, reportes, roles de colaboradores, cupones, multi-sucursal.
 
 ## 7. Checkpoints globales de progreso
-Se marcan solo cuando de verdad se cumplen (con validación de la dueña).
-- [ ] Prototipo instalable validado por la dueña (Fase 0)
+Se marcan solo cuando de verdad se cumplen (con validación de Naty).
+- [ ] Prototipo instalable validado por Naty (Fase 0) — *construido con marca v2 y modelo de negocio; falta su validación y probar la instalación en celulares reales*
 - [ ] `GET /api/v1/health` operativo y repositorio con etiqueta `v0.1-fase1` (Fase 1)
 - [ ] Ya puedo registrarme e iniciar sesión (Fase 2)
-- [ ] La dueña ya puede administrar su catálogo desde el celular (Fase 3)
-- [ ] Un cliente ya puede hacer un pedido y la dueña cambiar su estado (Fase 4)
+- [ ] Naty ya puede administrar su catálogo desde el celular (Fase 3)
+- [ ] Un cliente ya puede hacer un pedido y Naty cambiar su estado (Fase 4)
 - [ ] Un cliente ya acumula sellos y gana una recompensa (Fase 5)
 - [ ] Ya llegan notificaciones push en Android y en iPhone (Fase 6)
 - [ ] Citas sin doble reserva (Fase 7, si aplica)
-- [ ] La dueña completa un día de trabajo sin ayuda (Fase 8)
+- [ ] Naty completa un día de trabajo sin ayuda (Fase 8)
 - [ ] Sitio en producción, respaldo restaurado y auditoría global completada (Fase 9)

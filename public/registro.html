@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Registro · Manj-AR</title>
+  <meta name="description" content="Manj-AR: ensaladas, postres y bebidas. Comida con pasión, comida con corazón. Prototipo (datos de ejemplo).">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Manj-AR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="registro">
+<div class="demo-banner">Prototipo de demostración · datos y precios de ejemplo</div>
+<header id="app-header"></header>
+<main class="container py-3">
+  <h1 class="h4 mb-1">Activa tu tarjeta</h1>
+  <p class="text-muted">Es la pantalla a la que llegas al escanear el QR del puesto. Te regalamos 1 sello por registrarte.</p>
+  <div id="registro-msg" role="status" aria-live="polite" class="d-none"></div>
+  <form id="form-registro" novalidate class="mt-2">
+    <label for="nombre" class="form-label fw-bold">Nombre</label>
+    <input id="nombre" class="form-control mb-3" maxlength="60" autocomplete="name" required>
+    <label for="correo" class="form-label fw-bold">Correo</label>
+    <input id="correo" type="email" class="form-control mb-3" maxlength="100" autocomplete="email" inputmode="email" required>
+    <label for="cumple" class="form-label fw-bold">Cumpleaños <span class="fw-normal text-muted">(opcional)</span></label>
+    <input id="cumple" type="date" class="form-control mb-1" autocomplete="bday">
+    <p class="small text-muted mb-3">Si nos lo compartes, ese día tienes un detalle de nuestra parte.</p>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="acepto" required>
+      <label class="form-check-label small" for="acepto">Acepto el aviso de privacidad: usarán mi nombre, correo y cumpleaños solo para mi tarjeta de lealtad y mi detalle de cumpleaños.</label>
+    </div>
+    <button class="btn btn-primary w-100 py-2" type="submit">Registrarme y recibir mi sello</button>
+  </form>
+  <p class="small text-muted mt-3">Prototipo: tus datos se quedan en este dispositivo, no se envían a ningún servidor. El aviso de privacidad completo se publicará con la versión real.</p>
+</main>
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menú · Manj-AR</title>
+  <meta name="description" content="Manj-AR: ensaladas, postres y bebidas. Comida con pasión, comida con corazón. Prototipo (datos de ejemplo).">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Manj-AR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="catalogo">
+<div class="demo-banner">Prototipo de demostración · datos y precios de ejemplo</div>
+<header id="app-header"></header>
+<main class="container py-3">
+  <h1 class="h4 mb-1">Menú</h1>
+  <p class="small text-muted mb-3">* Precios de ejemplo; se confirmarán. Las bebidas están en proceso de aprobación.</p>
+  <label for="buscar" class="visually-hidden">Buscar en el menú</label>
+  <input id="buscar" type="search" class="form-control mb-2" placeholder="Buscar…" autocomplete="off">
+  <div class="cat-chips mb-3 pb-1" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="row g-3" id="lista" aria-live="polite"></div>
+  <p class="text-muted text-center d-none mt-4" id="vacio">No encontramos productos con esa búsqueda.</p>
+  <p class="small text-muted mt-3"><i class="fas fa-circle-info me-1" aria-hidden="true"></i>Las ensaladas se entregan con los ingredientes separados en el contenedor. Postres en contenedor pequeño; galletas en bolsa de celofán.</p>
+  <p class="small text-muted text-center mt-3 d-none" id="estado-offline"><i class="fas fa-plane me-1" aria-hidden="true"></i>Sin conexión: mostrando la última versión descargada.</p>
+</main>
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
