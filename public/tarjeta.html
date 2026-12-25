@@ -27,13 +27,21 @@
     <div class="d-flex flex-wrap gap-2 justify-content-center" id="sellos" role="img" aria-label="Sellos"></div>
     <p class="text-center fw-semibold mt-3 mb-0" id="mensaje" aria-live="polite"></p>
   </section>
+  <section class="loyalty-card p-3 mb-3 text-center" aria-label="Mi código QR">
+    <h2 class="h6">Mi código QR</h2>
+    <div id="qr" class="qr-box mx-auto"></div>
+    <p class="small text-muted mt-2 mb-0">Muéstralo en tu visita para que Naty registre tu sello. Cliente: <strong id="cliente-id"></strong></p>
+  </section>
+
   <div class="d-grid gap-2">
+    <a href="escanear.html" class="btn btn-primary"><i class="fas fa-qrcode me-1" aria-hidden="true"></i>Ver cómo escanea Naty (demo)</a>
     <button id="sellar" class="btn btn-primary" type="button"><i class="fas fa-stamp me-1" aria-hidden="true"></i>Simular sello</button>
     <button id="reiniciar" class="btn btn-outline-secondary btn-sm" type="button">Reiniciar tarjeta</button>
   </div>
-  <p class="small text-muted mt-3">Demostración: en la versión real, Naty registra el sello al escanear tu código QR.</p>
+  <p class="small text-muted mt-3">Demostración: el QR es de muestra. En la versión real identifica tu cuenta y Naty registra el sello al escanearlo con su celular.</p>
 </main>
 <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/qrcode/qrcode.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/api.js"></script>

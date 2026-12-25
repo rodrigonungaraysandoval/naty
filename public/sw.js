@@ -1,15 +1,16 @@
 /* Service worker del prototipo. Todas las rutas son RELATIVAS al scope (subcarpeta de GitHub Pages).
    Al cambiar cualquier archivo precacheado, subir VERSION para invalidar el caché. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-' + VERSION;
 
 const SHELL_FILES = [
-  './', 'index.html', 'catalogo.html', 'carrito.html', 'tarjeta.html', 'offline.html',
+  './', 'index.html', 'catalogo.html', 'carrito.html', 'tarjeta.html', 'escanear.html', 'offline.html',
   'manifest.json',
   'assets/css/app.css',
   'assets/js/config.js', 'assets/js/store.js', 'assets/js/api.js', 'assets/js/app.js', 'assets/js/pages.js',
   'assets/vendor/bootstrap/bootstrap.min.css', 'assets/vendor/bootstrap/bootstrap.bundle.min.js',
+  'assets/vendor/qrcode/qrcode.js',
   'assets/vendor/fontawesome/css/all.min.css',
   'assets/vendor/fontawesome/webfonts/fa-solid-900.woff2',
   'assets/vendor/fontawesome/webfonts/fa-brands-400.woff2',
