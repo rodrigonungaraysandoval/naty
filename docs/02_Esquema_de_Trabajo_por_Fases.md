@@ -7,6 +7,7 @@
 > Convención de nombres: clases en PascalCase, archivos PHP con el nombre de la clase, tablas en snake_case plural.
 >
 > **Historial de ajustes al propio roadmap:**
+> - **2026-12-25 (noche, identidad):** Naty compartió el logo de **Manj-AR**; se genera `identidad-visual.md` (paleta extraída del logo, tipografía, reglas de contraste) y el prototipo de la Fase 0 se actualiza con la marca, textos y productos de ejemplo de comida. Cierra parte de los prerrequisitos de la Fase 0 (nombre, logo, colores); siguen pendientes el giro confirmado, las 3 funciones prioritarias y el logo en vector/transparente.
 > - **2026-12-25 (noche):** se agrega a la Fase 0 un QR de muestra en la tarjeta y la pantalla demo `escanear.html`, para que Naty vea el flujo de sellos con QR que se construye de verdad en la Fase 5 (códigos de cliente reales, escaneo con cámara y validación en servidor).
 > - **2026-12-25 (tarde):** la Fase 0 se construye con datos provisionales (negocio genérico, paleta rosa provisional) en vez de esperar las definiciones de Naty; así valida estructura, instalación y offline, y el contenido se cambia después en un solo punto. Bootstrap y FontAwesome se sirven locales (no por CDN) por el requisito offline.
 > - **2026-12-25:** revisión inicial contra el Concepto v0.1. Cambios: (1) la Fase 0 pasa a tener
@@ -76,7 +77,7 @@ Orden obligatorio de construcción de cada módulo:
 **Objetivo:** validar diseño, instalación PWA y flujo con datos simulados. No se capturan datos reales.
 
 **Prerrequisitos de negocio (a definir con Naty antes de empezar):** giro del negocio, nombre,
-logo y colores (o al menos una paleta provisional), las 3 funciones prioritarias y el canal de
+logo y colores (**nombre, logo y colores ya recibidos: Manj-AR**), las 3 funciones prioritarias y el canal de
 contacto (WhatsApp). Sin esto el prototipo se puede construir con contenido genérico, pero la
 validación del diseño por Naty no tendría sentido. Estado: **pendiente**; se arrancó con datos provisionales (decisión del 2026-12-25), todo el contenido provisional vive en `assets/js/config.js`, `assets/data/productos.json` y `manifest.json`.
 Nota: el repositorio de GitHub Pages debe ser público o plan que lo permita, y no debe contener

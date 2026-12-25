@@ -1,6 +1,7 @@
 # Concepto General del Proyecto — PWA para Negocio Emprendedor
 
 > **Versión:** 0.1 (borrador base) · **Fecha:** 25-dic-2026
+> **Actualización 2026-12-25:** el negocio de Naty se llama **Manj-AR** (lema: *Comida con pasión, comida con corazón*); por el lema el giro apunta a **comida**, pendiente de confirmar con ella. Identidad gráfica en `identidad-visual.md`.
 > **Nota:** El giro exacto del negocio aún no está definido. Los módulos están pensados para un negocio pequeño de productos y/o servicios (catálogo, pedidos, citas, lealtad). Los campos marcados `[DEFINIR]` se ajustan al conocer el giro.
 
 ---

@@ -1,7 +1,8 @@
-# naty — PWA para negocio emprendedor
+# naty — PWA para el negocio de Naty: Manj-AR
 
-> Nombre de trabajo: `naty` (nombre de la carpeta). El nombre comercial, el giro y el dominio
-> **aún no están definidos** (`[DEFINIR]`); actualizar este archivo cuando se decidan.
+> `naty` es el nombre de la carpeta/repositorio. El negocio de Naty se llama **Manj-AR** (lema: *Comida con
+> pasión, comida con corazón*); el giro apunta a comida, **por confirmar con ella**. El dominio aún no está
+> definido (`[DEFINIR]`).
 
 ## Objetivo
 
@@ -321,8 +322,8 @@ Al comenzar cada sesión (hilo) de trabajo:
 - **Antes del primer despliegue real a producción** (Fase 9) y antes de hitos grandes posteriores,
   correr la **auditoría global exhaustiva** descrita en
   `docs/plantilla-inicio-proyecto-ia.md` §10; las revisiones puntuales por diff no la sustituyen.
-- Toda interfaz nueva sigue la identidad visual del proyecto (`docs/identidad-visual.md`, a crear
-  cuando se definan nombre, logo y colores).
+- Toda interfaz nueva sigue la identidad visual del proyecto (`docs/identidad-visual.md`: logo, paleta,
+  tipografía y reglas de contraste) — consultarla antes de introducir un color, fuente o estilo nuevo.
 
 ## Documentación base
 
@@ -338,7 +339,8 @@ Al comenzar cada sesión (hilo) de trabajo:
 - `docs/plantilla-inicio-proyecto-ia.md` — **solo referencia** de la metodología de trabajo ya
   incorporada en este archivo; no hace falta leerla en cada sesión (salvo la §10, auditoría global
   previa a producción).
-- A crear cuando haga falta: `docs/api.md` (Fase 1), `docs/identidad-visual.md`,
-  `docs/guia_instalacion_iphone.md` (Fase 6), `docs/manual_usuaria.md` (Fase 8),
+- `docs/identidad-visual.md` — identidad gráfica de Manj-AR (logo, paleta, tipografía, componentes).
+  Documento operativo: se actualiza bajo pedido. Logo original en `docs/Manj-AR.jpeg`.
+- A crear cuando haga falta: `docs/api.md` (Fase 1), `docs/guia_instalacion_iphone.md` (Fase 6), `docs/manual_usuaria.md` (Fase 8),
   `docs/despliegue.md` (Fase 9). Son documentos operativos: viven en su propio ciclo, no ligados al
   cierre de fase.
