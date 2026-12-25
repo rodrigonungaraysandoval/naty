@@ -1,11 +1,11 @@
 /* Service worker del prototipo. Todas las rutas son RELATIVAS al scope (subcarpeta de GitHub Pages).
    Al cambiar cualquier archivo precacheado, subir VERSION para invalidar el caché. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-' + VERSION;
 
 const SHELL_FILES = [
-  './', 'index.html', 'catalogo.html', 'carrito.html', 'tarjeta.html', 'escanear.html', 'offline.html',
+  './', 'index.html', 'catalogo.html', 'carrito.html', 'tarjeta.html', 'escanear.html', 'registro.html', 'offline.html',
   'manifest.json',
   'assets/css/app.css',
   'assets/js/config.js', 'assets/js/store.js', 'assets/js/api.js', 'assets/js/app.js', 'assets/js/pages.js',
@@ -15,8 +15,8 @@ const SHELL_FILES = [
   'assets/vendor/fontawesome/webfonts/fa-solid-900.woff2',
   'assets/vendor/fontawesome/webfonts/fa-brands-400.woff2',
   'assets/vendor/fontawesome/webfonts/fa-regular-400.woff2',
-  'assets/img/manjar-wordmark.webp',
-  'assets/fonts/josefin-sans-600.woff2', 'assets/fonts/cormorant-garamond-500-italic.woff2',
+  'assets/img/brand/manjar-wordmark.webp', 'assets/img/brand/manjar-claro.webp',
+  'assets/fonts/fredoka-600.woff2', 'assets/fonts/nunito-400.woff2', 'assets/fonts/nunito-700.woff2',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/apple-touch-icon.png'
 ];
 const DATA_FILES = ['assets/data/productos.json'];

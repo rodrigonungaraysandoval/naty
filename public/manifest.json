@@ -1,7 +1,7 @@
 {
   "name": "Manj-AR",
   "short_name": "Manj-AR",
-  "description": "Manj-AR: comida con pasión, comida con corazón.",
+  "description": "Manj-AR: ensaladas, postres y bebidas. Comida con pasión, comida con corazón.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

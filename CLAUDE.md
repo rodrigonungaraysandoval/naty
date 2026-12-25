@@ -1,8 +1,9 @@
 # naty — PWA para el negocio de Naty: Manj-AR
 
 > `naty` es el nombre de la carpeta/repositorio. El negocio de Naty se llama **Manj-AR** (lema: *Comida con
-> pasión, comida con corazón*); el giro apunta a comida, **por confirmar con ella**. El dominio aún no está
-> definido (`[DEFINIR]`).
+> pasión, comida con corazón*); giro **comida** (ensaladas, postres, bebidas) para universitarios, vendida en el
+> pasillo emprendedor de la DCEA GTO. Modelo de negocio en `docs/03_Modelo_de_Negocio_Manjar.md`. El dominio aún
+> no está definido (`[DEFINIR]`).
 
 ## Objetivo
 
@@ -56,6 +57,7 @@ naty/
 ├── storage/           # logs/, uploads/ (fuera de git)
 ├── tests/
 ├── docs/              # Documentos vivos (ver "Documentación base")
+├── brand/             # Marca: originales/ (entrega de Naty), limpios/ (transparencia real), archivo/ (logo v1)
 ├── mobile_app/        # Flutter (v2.0)
 ├── .env.example, composer.json
 ```
@@ -202,6 +204,8 @@ formularios web con cookie de sesión).
 - Rutas y caché del service worker **relativas**. Si se agrega un módulo nuevo, actualizar el
   caché de `sw.js` y la versión del caché en la misma tarea.
 - Cualquier cambio en la estructura de datos cacheada exige subir la versión del caché del SW.
+- Pruebas del prototipo: `node tests/e2e/prototipo-fase0.js [URL_BASE]` (Playwright del kit; por defecto sirve la
+  raíz del repo con `python -m http.server 8765`). Correrla tras cambios en `public/`.
 - El código de la app (HTML, JS, CSS, manifest) se sirve **red primero** con caché de respaldo; solo
   librerías e íconos van caché primero. Evita mezclar HTML nuevo con JS viejo tras un despliegue
   (hallazgo real en la Fase 0, 2026-12-25).
@@ -287,8 +291,9 @@ Al comenzar cada sesión (hilo) de trabajo:
 
 1. Confirma que estás en la raíz del repositorio.
 2. Revisa el estado de Git sin modificar archivos (si el repositorio ya está inicializado).
-3. **Lee siempre, completos:** `docs/01_Concepto_General_del_Proyecto.md` (objetivos y alcance) y
-   `docs/02_Esquema_de_Trabajo_por_Fases.md` (fase actual y siguientes).
+3. **Lee siempre, completos:** `docs/01_Concepto_General_del_Proyecto.md` (objetivos y alcance),
+   `docs/02_Esquema_de_Trabajo_por_Fases.md` (fase actual y siguientes) y
+   `docs/03_Modelo_de_Negocio_Manjar.md` (cómo funciona realmente el negocio y qué sigue sin responder).
 4. Lee las secciones **más recientes** de `docs/estado-trabajo.md` (sección "Estado general" y las
    últimas sesiones), no todo el historial.
 5. Revisa los commits/cambios recientes. Si han pasado 15 días o más desde la última entrada de
@@ -336,11 +341,15 @@ Al comenzar cada sesión (hilo) de trabajo:
   qué fase estamos. Siempre actualizado.
 - `docs/estado-trabajo.md` — bitácora append-only de sesiones (qué se hizo, archivos, migraciones,
   pruebas, decisiones y su porqué, siguiente paso) con una sección "Estado general" al inicio.
+- `docs/03_Modelo_de_Negocio_Manjar.md` — modelo de negocio de Naty (menú, experiencia de compra, lealtad, control
+  de ventas, preguntas abiertas y su texto original). **Lectura obligatoria al iniciar cada sesión**; se actualiza
+  cuando Naty responda las preguntas o cambie el modelo.
 - `docs/plantilla-inicio-proyecto-ia.md` — **solo referencia** de la metodología de trabajo ya
   incorporada en este archivo; no hace falta leerla en cada sesión (salvo la §10, auditoría global
   previa a producción).
-- `docs/identidad-visual.md` — identidad gráfica de Manj-AR (logo, paleta, tipografía, componentes).
-  Documento operativo: se actualiza bajo pedido. Logo original en `docs/Manj-AR.jpeg`.
+- `docs/identidad-visual.md` — identidad gráfica de Manj-AR v2 (logo rediseñado, paleta verde/naranja, Fredoka +
+  Nunito, componentes). Documento operativo: se actualiza bajo pedido. Archivos de marca en `brand/` (ver
+  `brand/README.md`); el logo v1 está archivado en `brand/archivo/`.
 - A crear cuando haga falta: `docs/api.md` (Fase 1), `docs/guia_instalacion_iphone.md` (Fase 6), `docs/manual_usuaria.md` (Fase 8),
   `docs/despliegue.md` (Fase 9). Son documentos operativos: viven en su propio ciclo, no ligados al
   cierre de fase.

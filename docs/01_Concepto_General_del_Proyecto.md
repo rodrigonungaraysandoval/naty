@@ -1,8 +1,9 @@
 # Concepto General del Proyecto — PWA para Negocio Emprendedor
 
 > **Versión:** 0.1 (borrador base) · **Fecha:** 25-dic-2026
-> **Actualización 2026-12-25:** el negocio de Naty se llama **Manj-AR** (lema: *Comida con pasión, comida con corazón*); por el lema el giro apunta a **comida**, pendiente de confirmar con ella. Identidad gráfica en `identidad-visual.md`.
-> **Nota:** El giro exacto del negocio aún no está definido. Los módulos están pensados para un negocio pequeño de productos y/o servicios (catálogo, pedidos, citas, lealtad). Los campos marcados `[DEFINIR]` se ajustan al conocer el giro.
+> **Actualización 2026-12-25 (modelo de negocio y marca v2):** el negocio de Naty es **Manj-AR** (lema: *Comida con pasión, comida con corazón*). **Giro confirmado: comida** (ensaladas, postres y bebidas) para jóvenes universitarios, vendida en el pasillo emprendedor de la DCEA GTO (Universidad de Guanajuato). El modelo de negocio completo —menú, tarjeta de sellos con registro por QR del puesto, control de ventas del día y preguntas abiertas— está en **`03_Modelo_de_Negocio_Manjar.md`**. Identidad gráfica (logo rediseñado, paleta verde/naranja, Fredoka + Nunito) en `identidad-visual.md`; archivos en `brand/`.
+> **Consecuencias para el alcance:** (1) la **lealtad es el módulo central** (registro = 1 sello; compra ≥ $50 = 1 sello; 8 sellos = producto o 50 %); (2) el **catálogo** es corto y admite productos *próximamente* (bebidas en aprobación); (3) **Pedidos** se reorienta: hoy se vende en el puesto, así que el primer valor es *registrar ventas y cuadrar la caja del día*; el pedido anticipado queda por confirmar; (4) **Citas/Reservas probablemente no aplica** (se descarta salvo que Naty lo pida); (5) **pagos en línea** siguen fuera del MVP; (6) el público son estudiantes, muchos menores de 18: privacidad y consentimiento (LFPDPPP) pesan más; se pide el mínimo de datos (nombre, correo; cumpleaños opcional).
+> **Nota:** los campos marcados `[DEFINIR]` se completan con las respuestas de Naty a las preguntas abiertas de `03_Modelo_de_Negocio_Manjar.md` §9.
 
 ---
 
@@ -61,7 +62,7 @@ Construir una **Progressive Web App (PWA)** propia, de código y datos 100 % con
 - Si no hay red: el pedido queda en cola local y se envía al reabrir.
 - Pagos en línea **fuera del MVP** (ver v2.0).
 
-### 2.5 Módulo Citas/Reservas `[DEFINIR si aplica al giro]`
+### 2.5 Módulo Citas/Reservas `[DEFINIR si aplica al giro]` — *probablemente no aplica a Manj-AR (venta de comida en puesto); se descarta salvo petición de Naty*
 - Configuración de horarios, duración y días no laborables.
 - El cliente elige servicio, fecha y hora disponible; la dueña confirma, reprograma o cancela.
 - Recordatorio por push.

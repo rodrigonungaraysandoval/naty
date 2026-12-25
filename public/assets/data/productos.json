@@ -1,93 +1,102 @@
 {
+  "nota": "Precios PROVISIONALES: Naty aún no los ha confirmado. Menú según docs/03_Modelo_de_Negocio_Manjar.md.",
   "categorias": [
     {
       "id": 1,
-      "nombre": "Platillos",
-      "icono": "fa-utensils"
+      "nombre": "Ensaladas",
+      "icono": "fa-leaf"
     },
     {
       "id": 2,
       "nombre": "Postres",
-      "icono": "fa-cake-candles"
+      "icono": "fa-cookie"
     },
     {
       "id": 3,
       "nombre": "Bebidas",
-      "icono": "fa-mug-hot"
+      "icono": "fa-lemon"
     }
   ],
   "productos": [
     {
       "id": 1,
       "categoria_id": 1,
-      "nombre": "Platillo de ejemplo 1",
-      "descripcion": "Descripción breve del platillo. Se reemplaza con el menú real.",
-      "precio": 120,
+      "nombre": "Ensalada rusa",
+      "descripcion": "Pollo, papa y zanahoria, con tostadas.",
+      "precio": 60,
       "icono": "fa-bowl-food",
-      "estado": "activo"
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 2,
       "categoria_id": 1,
-      "nombre": "Platillo de ejemplo 2",
-      "descripcion": "Otro platillo de muestra para probar el catálogo.",
-      "precio": 150,
-      "icono": "fa-utensils",
-      "estado": "activo"
+      "nombre": "Ensalada de pollo",
+      "descripcion": "Lechuga, pollo a la plancha, jitomate, cebolla, zanahoria, pepino y elote. Con aderezo a escoger.",
+      "precio": 65,
+      "icono": "fa-drumstick-bite",
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 3,
       "categoria_id": 1,
-      "nombre": "Paquete para compartir",
-      "descripcion": "Paquete de muestra para varias personas.",
-      "precio": 350,
-      "icono": "fa-box-open",
-      "estado": "activo"
+      "nombre": "Ensalada con pasta",
+      "descripcion": "Lechuga, pepino, jitomate, pasta y pollo a la plancha. Con aderezo a escoger.",
+      "precio": 65,
+      "icono": "fa-utensils",
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 4,
       "categoria_id": 2,
-      "nombre": "Postre de ejemplo",
-      "descripcion": "Postre de muestra con precio bajo.",
-      "precio": 70,
+      "nombre": "Carlota",
+      "descripcion": "En contenedor pequeño y fácil de llevar.",
+      "precio": 35,
       "icono": "fa-cake-candles",
-      "estado": "activo"
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 5,
       "categoria_id": 2,
-      "nombre": "Postre de temporada",
-      "descripcion": "Edición limitada de muestra.",
-      "precio": 90,
+      "nombre": "Flan",
+      "descripcion": "En contenedor pequeño y fácil de llevar.",
+      "precio": 35,
       "icono": "fa-ice-cream",
-      "estado": "activo"
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 6,
       "categoria_id": 2,
-      "nombre": "Postre agotado (muestra)",
-      "descripcion": "Así se ve un producto sin existencias.",
-      "precio": 85,
-      "icono": "fa-ban",
-      "estado": "agotado"
+      "nombre": "Galletas de queso crema",
+      "descripcion": "Paquete de 5 a 7 piezas en bolsa de celofán.",
+      "precio": 45,
+      "icono": "fa-cookie",
+      "estado": "activo",
+      "precio_provisional": true
     },
     {
       "id": 7,
       "categoria_id": 3,
-      "nombre": "Bebida de ejemplo",
-      "descripcion": "Bebida de muestra.",
-      "precio": 45,
-      "icono": "fa-mug-hot",
-      "estado": "activo"
+      "nombre": "Limonada tradicional",
+      "descripcion": "Bebida en proceso de aprobación.",
+      "precio": 25,
+      "icono": "fa-lemon",
+      "estado": "proximamente",
+      "precio_provisional": true
     },
     {
       "id": 8,
       "categoria_id": 3,
-      "nombre": "Bebida especial",
-      "descripcion": "Bebida de muestra con precio intermedio.",
-      "precio": 60,
-      "icono": "fa-glass-water",
-      "estado": "activo"
+      "nombre": "Limonada de frutos rojos",
+      "descripcion": "Bebida en proceso de aprobación.",
+      "precio": 30,
+      "icono": "fa-martini-glass-citrus",
+      "estado": "proximamente",
+      "precio_provisional": true
     }
   ]
 }

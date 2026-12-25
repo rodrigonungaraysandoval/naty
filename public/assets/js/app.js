@@ -12,14 +12,14 @@
     const header = document.getElementById('app-header');
     if (header) {
       header.innerHTML = '<a href="index.html" aria-label="' + esc(cfg.negocio.nombre) + ', inicio">' +
-        '<img src="assets/img/manjar-wordmark.webp" width="900" height="401" alt="' + esc(cfg.negocio.nombre) + '"></a>';
+        '<img src="assets/img/brand/manjar-wordmark.webp" width="700" height="202" alt="' + esc(cfg.negocio.nombre) + '"></a>';
     }
     const nav = document.createElement('nav');
     nav.className = 'bottom-nav';
     nav.setAttribute('aria-label', 'Navegación principal');
     const items = [
       ['index.html', 'inicio', 'fa-house', 'Inicio'],
-      ['catalogo.html', 'catalogo', 'fa-bag-shopping', 'Catálogo'],
+      ['catalogo.html', 'catalogo', 'fa-utensils', 'Menú'],
       ['carrito.html', 'carrito', 'fa-cart-shopping', 'Carrito'],
       ['tarjeta.html', 'tarjeta', 'fa-id-card', 'Mi tarjeta']
     ];

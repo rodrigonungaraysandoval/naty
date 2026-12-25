@@ -1,7 +1,8 @@
-/* Estado local del prototipo: carrito, pedidos simulados y sellos (localStorage).
-   Datos de PRUEBA: en la Fase 0 no se recolecta nada real. */
+/* Estado local del prototipo: carrito, pedidos, perfil del cliente, sellos, ventas y canjes (localStorage).
+   Datos de PRUEBA: en la Fase 0 no se envía ni recolecta nada real. */
 (function () {
-  const K = { cart: 'naty_carrito', orders: 'naty_pedidos', stamps: 'naty_sellos', client: 'naty_cliente_demo' };
+  const K = { cart: 'naty_carrito', orders: 'naty_pedidos', stamps: 'naty_sellos', client: 'naty_cliente_demo',
+    profile: 'naty_perfil', sales: 'naty_ventas', redeems: 'naty_canjes' };
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -11,6 +12,7 @@
     localStorage.setItem(key, JSON.stringify(value));
     document.dispatchEvent(new CustomEvent('store:change'));
   }
+  const today = () => new Date().toLocaleDateString('sv-SE');   // AAAA-MM-DD en hora local
 
   const Store = {
     cart: () => read(K.cart, []),
@@ -49,9 +51,42 @@
     },
     qrPayload: () => 'naty:sello:' + Store.clientId(),
 
+    // Perfil: lo que el cliente captura al registrarse con el QR del puesto
+    profile: () => read(K.profile, null),
+    register(p) {
+      write(K.profile, { nombre: p.nombre, correo: p.correo, cumple: p.cumple || '', consentimiento: new Date().toISOString() });
+    },
+
     stamps: () => read(K.stamps, 0),
     addStamp() { write(K.stamps, Store.stamps() + 1); },
-    resetStamps: () => write(K.stamps, 0)
+    resetStamps: () => write(K.stamps, 0),
+
+    // Ventas registradas por Naty (para el corte del día)
+    sales: () => read(K.sales, []),
+    salesToday: () => Store.sales().filter(s => s.fecha === today()),
+    addSale(monto, sello) {
+      const sales = Store.sales(), pf = Store.profile();
+      sales.push({ id: Date.now(), fecha: today(), hora: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+        cliente: pf ? pf.nombre : Store.clientId(), monto, sello });
+      write(K.sales, sales);
+    },
+    clearSales: () => write(K.sales, []),
+
+    redeems: () => read(K.redeems, []),
+    redeem(tipo) {
+      const r = Store.redeems(); r.push({ fecha: today(), tipo });
+      localStorage.setItem(K.redeems, JSON.stringify(r));
+      write(K.stamps, 0);
+    },
+
+    // ¿Hoy es el cumpleaños del cliente? (compara mes y día)
+    birthdayToday() {
+      const pf = Store.profile();
+      return !!(pf && pf.cumple && pf.cumple.slice(5) === today().slice(5));
+    },
+
+    resetDemo() { Object.values(K).forEach(k => localStorage.removeItem(k)); document.dispatchEvent(new CustomEvent('store:change')); },
+    today
   };
 
   window.Store = Store;
