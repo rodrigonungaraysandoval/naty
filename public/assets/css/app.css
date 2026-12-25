@@ -1,0 +1,39 @@
+/* Paleta provisional (Fase 0). [DEFINIR] colores reales con Naty. */
+:root {
+  --brand: #b5446e;
+  --brand-dark: #8f3355;
+  --brand-soft: #fbeaf1;
+  --ink: #2b2230;
+  --bs-primary: var(--brand);
+  --bs-primary-rgb: 181, 68, 110;
+  --bs-link-color: var(--brand);
+  --bs-link-hover-color: var(--brand-dark);
+}
+body { color: var(--ink); background: #fffafc; padding-bottom: 5rem; }
+.btn-primary { --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark); }
+.btn-outline-primary { --bs-btn-color: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand); --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand); --bs-btn-active-border-color: var(--brand); }
+.app-header { background: var(--brand); color: #fff; }
+.app-header a { color: #fff; text-decoration: none; }
+.hero { background: linear-gradient(135deg, var(--brand), #d9708f); color: #fff; border-radius: 1rem; }
+.prod-card { border: 0; border-radius: 1rem; box-shadow: 0 2px 10px rgba(43, 34, 48, .08); }
+.prod-thumb { height: 7rem; display: flex; align-items: center; justify-content: center;
+  background: var(--brand-soft); color: var(--brand); font-size: 2.5rem; border-radius: 1rem 1rem 0 0; }
+.prod-card.agotado { opacity: .6; }
+.cat-chips { overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.cat-chips::-webkit-scrollbar { display: none; }
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030; background: #fff;
+  border-top: 1px solid #eadfe5; display: flex; padding-bottom: env(safe-area-inset-bottom); }
+.bottom-nav a { flex: 1; text-align: center; padding: .55rem 0 .4rem; color: #7a6c78;
+  text-decoration: none; font-size: .72rem; position: relative; }
+.bottom-nav a i { display: block; font-size: 1.25rem; margin-bottom: .1rem; }
+.bottom-nav a.active { color: var(--brand); font-weight: 600; }
+.bottom-nav .badge { position: absolute; top: .25rem; left: 55%; }
+.stamp { width: 3rem; height: 3rem; border-radius: 50%; border: 2px dashed #d8c3cf;
+  display: flex; align-items: center; justify-content: center; color: #d8c3cf; font-size: 1.1rem; }
+.stamp.on { border: 2px solid var(--brand); background: var(--brand); color: #fff; }
+.loyalty-card { background: #fff; border-radius: 1rem; box-shadow: 0 2px 12px rgba(43, 34, 48, .1); }
+.demo-banner { background: #fff3cd; color: #664d03; font-size: .8rem; text-align: center; padding: .25rem; }

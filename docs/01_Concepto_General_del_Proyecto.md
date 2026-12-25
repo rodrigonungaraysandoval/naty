@@ -11,7 +11,7 @@
 Construir una **Progressive Web App (PWA)** propia, de código y datos 100 % controlados por la dueña del negocio, que le permita atender, fidelizar y comunicarse con sus clientes sin depender de plataformas de terceros, y que pueda crecer por módulos conforme prospere el negocio.
 
 ### 1.2 Público objetivo
-- **Usuaria principal (administradora):** dueña del negocio. Perfil no técnico; necesita un panel simple desde celular.
+- **Usuaria principal (administradora):** Naty, dueña del negocio. Perfil no técnico; necesita un panel simple desde celular.
 - **Clientes finales:** personas que consultan el catálogo/servicios, hacen pedidos o reservas y acumulan beneficios. Uso predominante en celular (Android y iPhone).
 - **Colaboradores (futuro):** personal con permisos limitados.
 

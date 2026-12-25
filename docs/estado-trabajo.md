@@ -5,12 +5,12 @@
 
 ## Estado general
 - **Preparación del proyecto:** documentación base lista (2026-12-25). Aún no hay código. Repositorio Git inicializado (ramas `main` y `develop`, sin remoto).
-- Fase 0 — Prototipo estático: PENDIENTE (faltan definiciones de negocio, ver abajo).
+- Fase 0 — Prototipo estático: **CONSTRUIDO, EN VALIDACIÓN** (2026-12-25), rama `feature/fase0-prototipo`. Con datos provisionales; falta publicarlo en HTTPS, probarlo en celular real y que Naty lo valide.
 - Fases 1–10: no iniciadas.
 
 ### Decisiones abiertas
 - Giro del negocio, nombre comercial, logo y colores.
-- 3 funciones prioritarias y canal de contacto (WhatsApp) de la dueña.
+- 3 funciones prioritarias y canal de contacto (WhatsApp) de Naty.
 - ¿Módulo de Citas aplica al giro? (Fase 7)
 - Dominio, hosting (compartido cPanel vs. VPS) y correo transaccional — necesarios antes de la Fase 6.
 - Mecanismo de sesión de la API (JWT vs. token opaco) — Fase 2.
@@ -33,12 +33,12 @@ bitácora.
 - `docs/02_Esquema_de_Trabajo_por_Fases.md` revisado contra el Concepto y actualizado: encabezado de
   documento vivo con changelog, prerrequisitos de la Fase 0, corredor de migraciones y PHPStan en la
   Fase 1, páginas legales y consentimiento en la Fase 2, auditoría global en la Fase 9, validación
-  manual de la dueña en el cierre de fase, backlog y checkpoints globales.
+  manual de Naty en el cierre de fase, backlog y checkpoints globales.
 - `docs/01_Concepto_General_del_Proyecto.md`: sin cambios (se mantiene como fuente de alcance).
 - `docs/plantilla-inicio-proyecto-ia.md`: queda como documento de **referencia**; su contenido ya
   está incorporado en `CLAUDE.md`.
 - Creada esta bitácora.
-- Repositorio Git inicializado con ramas `main` y `develop` (commit inicial `9c6af1c`) y un `.gitignore` mínimo (`.env`, `/vendor/`, `/storage/logs/`, `/storage/uploads/`). Sin remoto todavía: se creará a nombre de la dueña (necesario para GitHub Pages en la Fase 0).
+- Repositorio Git inicializado con ramas `main` y `develop` (commit inicial `9c6af1c`) y un `.gitignore` mínimo (`.env`, `/vendor/`, `/storage/logs/`, `/storage/uploads/`). Sin remoto todavía: se creará a nombre de Naty (necesario para GitHub Pages en la Fase 0).
 
 ### Archivos modificados
 `CLAUDE.md`, `docs/02_Esquema_de_Trabajo_por_Fases.md`, `docs/estado-trabajo.md` (nuevo), `.gitignore` (nuevo).
@@ -64,5 +64,53 @@ No aplica (solo documentación).
 - La bitácora vive en `docs/estado-trabajo.md`, como indica el `CLAUDE.md`.
 
 ### Siguiente paso recomendado
-Definir con la dueña el giro, nombre, 3 funciones prioritarias, paleta y WhatsApp; con eso arrancar
+Definir con Naty el giro, nombre, 3 funciones prioritarias, paleta y WhatsApp; con eso arrancar
 la Fase 0 (prototipo estático) o, en paralelo, la Fase 1 (base técnica).
+
+---
+
+## Sesión 2 — Fase 0: prototipo estático (2026-12-25)
+
+### Objetivo de la sesión
+Construir el prototipo estático instalable para validación con Naty, con datos provisionales.
+
+### Cambios realizados
+- Rama `feature/fase0-prototipo` desde `develop`.
+- Pantallas: inicio, catálogo (búsqueda y filtro por categoría), carrito (confirmación con enlace
+  `wa.me`, historial simulado) y tarjeta de lealtad (8 sellos, simulación). Navegación inferior
+  mobile-first, botón de instalar (Android/escritorio) y guía manual para iPhone.
+- PWA: `manifest.json`, `sw.js` (precache del shell, catálogo con stale-while-revalidate, página
+  `offline.html`, rutas **relativas**), íconos 192/512/maskable y `apple-touch-icon`, globo numérico
+  (Badging API) con la cantidad del carrito.
+- Capa `api.js` con modos `mock`/`real`; carrito, pedidos y sellos en `localStorage` (`store.js`).
+- Contenido provisional centralizado en `assets/js/config.js` y `assets/data/productos.json`.
+
+### Archivos modificados
+Todo bajo `public/` (nuevo): 5 HTML, `manifest.json`, `sw.js`, `assets/{css,js,data,icons,vendor}`.
+
+### Migraciones ejecutadas
+Ninguna.
+
+### Pruebas realizadas
+- Automatizadas (Playwright del kit, Chrome, viewport 390 px, servido desde `/public/` para probar rutas
+  relativas): 23 comprobaciones OK — catálogo, filtro, búsqueda, carrito, confirmación a WhatsApp,
+  historial, tarjeta y recompensa, instalación del service worker, íconos del manifest, sin scroll
+  horizontal, **catálogo y página de respaldo sin conexión**, y sin errores de consola/red (en línea y
+  sin conexión). El único mensaje de red visto es el esperado al navegar sin conexión a una URL inexistente.
+- No ejecutado todavía: Lighthouse, prueba en Android/iPhone reales, publicación en HTTPS.
+
+### Errores/hallazgos pendientes
+- El script de prueba está en el directorio temporal; se formalizará en `tests/e2e/` si se mantiene.
+- Contenido genérico: el nombre "Mi Negocio", el número de WhatsApp (`5210000000000`) y la paleta son
+  provisionales.
+
+### Decisiones técnicas (con su porqué)
+- Bootstrap y FontAwesome **locales** en `assets/vendor/` (no CDN): necesarios para el uso sin conexión
+  y evitan una dependencia externa.
+- Se mantiene el prototipo sin datos reales (términos de GitHub Pages): el carrito y los sellos viven
+  solo en el dispositivo.
+
+### Siguiente paso recomendado
+1. Revisión de Naty en el prototipo (publicar en GitHub Pages o servirlo localmente en la red).
+2. Correr Lighthouse y probar la instalación en Android e iPhone reales.
+3. Con su retroalimentación, definir giro, nombre y paleta; ajustar y cerrar la fase.

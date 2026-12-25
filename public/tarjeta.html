@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi tarjeta · Mi Negocio</title>
+  <meta name="description" content="Prototipo de la app del negocio (datos de ejemplo).">
+  <meta name="theme-color" content="#b5446e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Negocio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="tarjeta">
+<div class="demo-banner">Prototipo de demostración · datos de ejemplo</div>
+<header id="app-header"></header>
+<main class="container py-3">
+  <h1 class="h4 mb-3">Mi tarjeta de lealtad</h1>
+  <section class="loyalty-card p-3 mb-3" aria-label="Sellos acumulados">
+    <p class="mb-3" id="meta"></p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center" id="sellos" role="img" aria-label="Sellos"></div>
+    <p class="text-center fw-semibold mt-3 mb-0" id="mensaje" aria-live="polite"></p>
+  </section>
+  <div class="d-grid gap-2">
+    <button id="sellar" class="btn btn-primary" type="button"><i class="fas fa-stamp me-1" aria-hidden="true"></i>Simular sello</button>
+    <button id="reiniciar" class="btn btn-outline-secondary btn-sm" type="button">Reiniciar tarjeta</button>
+  </div>
+  <p class="small text-muted mt-3">Demostración: en la versión real, Naty registra el sello al escanear tu código QR.</p>
+</main>
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

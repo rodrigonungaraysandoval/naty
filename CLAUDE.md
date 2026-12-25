@@ -5,10 +5,10 @@
 
 ## Objetivo
 
-Progressive Web App (PWA) propia, con código y datos 100 % controlados por la dueña del negocio,
+Progressive Web App (PWA) propia, con código y datos 100 % controlados por Naty, dueña del negocio,
 para atender, fidelizar y comunicarse con sus clientes sin depender de plataformas de terceros.
 Crece por módulos: catálogo de productos/servicios, pedidos, citas (si aplica al giro), tarjeta de
-lealtad, notificaciones push y panel de administración. Usuaria principal: la dueña (perfil no
+lealtad, notificaciones push y panel de administración. Usuaria principal: Naty (administradora; perfil no
 técnico, usa el panel desde el celular). Clientes finales: uso predominante en celular
 (Android e iPhone).
 
@@ -238,7 +238,7 @@ phpstan analyse           # Análisis estático (config del kit)
 3. **Cambios pequeños**, verificables e incrementales; un archivo o una capa por vez.
 4. **Migraciones/esquemas**: no modificar los existentes sin justificación técnica.
 5. **No borrar** archivos ni datos sin confirmación. Nunca `TRUNCATE` ni borrado masivo para
-   "limpiar" antes de una validación (también borra lo que la dueña haya creado); borrar solo las
+   "limpiar" antes de una validación (también borra lo que Naty haya creado); borrar solo las
    filas de prueba propias, con condición explícita.
 6. **Revisar el diff** después de cada tarea.
 7. **Pruebas**: crear o actualizar tests al agregar lógica; correr la suite tras cada bloque
@@ -271,7 +271,7 @@ PWA (`sw.js`, cola offline) → App Flutter (solo v2.0) → Pruebas y cierre.
 **Aún no definida.** Dominio/DNS, hosting con PHP + MySQL (compartido Apache/cPanel o VPS Linux),
 correo transaccional, y WhatsApp (en el MVP solo enlaces `wa.me`) se eligen antes de la Fase 6
 (el push real exige HTTPS en un dominio real) y a más tardar antes de la Fase 9. Requisito de
-negocio: dominio, hosting, repositorio y cuentas **a nombre de la dueña**.
+negocio: dominio, hosting, repositorio y cuentas **a nombre de Naty**.
 Al elegir proveedores, documentar aquí qué proveedor cubre cada función y las particularidades de
 configuración que cuesten tiempo (ver `patrones.md`, secciones de despliegue/servidores y correo; y
 el `CLAUDE.md` del proyecto anterior `eresinvitado` si se reutiliza el mismo stack). Avisar
@@ -299,9 +299,9 @@ Al comenzar cada sesión (hilo) de trabajo:
 
 - Cada fase se construye **de punta a punta** (datos → lógica → API → interfaz → PWA → pruebas),
   no como capas sueltas a medio terminar.
-- Los checkpoints son **capacidades de negocio verificables** ("la dueña ya puede crear un
+- Los checkpoints son **capacidades de negocio verificables** ("Naty ya puede crear un
   producto desde su celular"), no "ya escribí este archivo". Se marcan solo cuando se cumplen.
-- Una fase se cierra solo cuando, además de pasar las pruebas automatizadas, **la dueña/responsable
+- Una fase se cierra solo cuando, además de pasar las pruebas automatizadas, **Naty/responsable
   la valida manualmente** contra el sistema real (celular real). Si un checkpoint no se puede
   probar en su forma literal, se documenta la limitación y se decide con el responsable si el
   cierre queda parcial o se pospone.
