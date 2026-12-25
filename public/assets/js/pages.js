@@ -11,7 +11,7 @@
   function productCard(p, h = 3) {
     const agotado = p.estado === 'agotado';
     return '<div class="col-6"><div class="card prod-card h-100' + (agotado ? ' agotado' : '') + '">' +
-      '<div class="prod-thumb"><i class="fas ' + esc(p.icono) + '" aria-hidden="true"></i></div>' +
+      '<div class="prod-thumb c' + (p.categoria_id % 5) + '"><i class="fas ' + esc(p.icono) + '" aria-hidden="true"></i></div>' +
       '<div class="card-body d-flex flex-column p-3">' +
       '<h' + h + ' class="h6 mb-1">' + esc(p.nombre) + '</h' + h + '>' +
       '<p class="small text-muted flex-grow-1 mb-2">' + esc(p.descripcion) + '</p>' +
@@ -32,7 +32,6 @@
 
   const views = {
     async inicio() {
-      $('hero-title').textContent = cfg.negocio.nombre;
       $('hero-sub').textContent = cfg.negocio.eslogan;
       $('wa-contacto').href = waLink('Hola, quisiera más información.');
       try {

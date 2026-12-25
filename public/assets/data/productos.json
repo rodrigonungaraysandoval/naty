@@ -1,17 +1,93 @@
 {
   "categorias": [
-    { "id": 1, "nombre": "Favoritos", "icono": "fa-heart" },
-    { "id": 2, "nombre": "Especiales", "icono": "fa-star" },
-    { "id": 3, "nombre": "Servicios", "icono": "fa-hand-sparkles" }
+    {
+      "id": 1,
+      "nombre": "Platillos",
+      "icono": "fa-utensils"
+    },
+    {
+      "id": 2,
+      "nombre": "Postres",
+      "icono": "fa-cake-candles"
+    },
+    {
+      "id": 3,
+      "nombre": "Bebidas",
+      "icono": "fa-mug-hot"
+    }
   ],
   "productos": [
-    { "id": 1, "categoria_id": 1, "nombre": "Producto de ejemplo 1", "descripcion": "Descripción breve del producto. Se reemplaza al definir el giro.", "precio": 80, "icono": "fa-cookie-bite", "estado": "activo" },
-    { "id": 2, "categoria_id": 1, "nombre": "Producto de ejemplo 2", "descripcion": "Otro producto de muestra para probar el catálogo.", "precio": 120, "icono": "fa-mug-hot", "estado": "activo" },
-    { "id": 3, "categoria_id": 1, "nombre": "Producto de ejemplo 3", "descripcion": "Producto de muestra con precio intermedio.", "precio": 150, "icono": "fa-cake-candles", "estado": "activo" },
-    { "id": 4, "categoria_id": 2, "nombre": "Especial de temporada", "descripcion": "Edición limitada de muestra.", "precio": 220, "icono": "fa-gift", "estado": "activo" },
-    { "id": 5, "categoria_id": 2, "nombre": "Paquete para compartir", "descripcion": "Paquete de muestra para varias personas.", "precio": 350, "icono": "fa-box-open", "estado": "activo" },
-    { "id": 6, "categoria_id": 2, "nombre": "Producto agotado (muestra)", "descripcion": "Así se ve un producto sin existencias.", "precio": 99, "icono": "fa-ban", "estado": "agotado" },
-    { "id": 7, "categoria_id": 3, "nombre": "Servicio de ejemplo", "descripcion": "Servicio con duración. Aplica solo si el giro lo requiere.", "precio": 300, "icono": "fa-spa", "estado": "activo", "duracion_min": 60 },
-    { "id": 8, "categoria_id": 3, "nombre": "Servicio express", "descripcion": "Versión corta del servicio de muestra.", "precio": 180, "icono": "fa-wand-magic-sparkles", "estado": "activo", "duracion_min": 30 }
+    {
+      "id": 1,
+      "categoria_id": 1,
+      "nombre": "Platillo de ejemplo 1",
+      "descripcion": "Descripción breve del platillo. Se reemplaza con el menú real.",
+      "precio": 120,
+      "icono": "fa-bowl-food",
+      "estado": "activo"
+    },
+    {
+      "id": 2,
+      "categoria_id": 1,
+      "nombre": "Platillo de ejemplo 2",
+      "descripcion": "Otro platillo de muestra para probar el catálogo.",
+      "precio": 150,
+      "icono": "fa-utensils",
+      "estado": "activo"
+    },
+    {
+      "id": 3,
+      "categoria_id": 1,
+      "nombre": "Paquete para compartir",
+      "descripcion": "Paquete de muestra para varias personas.",
+      "precio": 350,
+      "icono": "fa-box-open",
+      "estado": "activo"
+    },
+    {
+      "id": 4,
+      "categoria_id": 2,
+      "nombre": "Postre de ejemplo",
+      "descripcion": "Postre de muestra con precio bajo.",
+      "precio": 70,
+      "icono": "fa-cake-candles",
+      "estado": "activo"
+    },
+    {
+      "id": 5,
+      "categoria_id": 2,
+      "nombre": "Postre de temporada",
+      "descripcion": "Edición limitada de muestra.",
+      "precio": 90,
+      "icono": "fa-ice-cream",
+      "estado": "activo"
+    },
+    {
+      "id": 6,
+      "categoria_id": 2,
+      "nombre": "Postre agotado (muestra)",
+      "descripcion": "Así se ve un producto sin existencias.",
+      "precio": 85,
+      "icono": "fa-ban",
+      "estado": "agotado"
+    },
+    {
+      "id": 7,
+      "categoria_id": 3,
+      "nombre": "Bebida de ejemplo",
+      "descripcion": "Bebida de muestra.",
+      "precio": 45,
+      "icono": "fa-mug-hot",
+      "estado": "activo"
+    },
+    {
+      "id": 8,
+      "categoria_id": 3,
+      "nombre": "Bebida especial",
+      "descripcion": "Bebida de muestra con precio intermedio.",
+      "precio": 60,
+      "icono": "fa-glass-water",
+      "estado": "activo"
+    }
   ]
 }

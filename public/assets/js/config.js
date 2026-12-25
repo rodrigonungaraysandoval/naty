@@ -5,15 +5,15 @@ window.APP_CONFIG = {
   apiMode: 'mock',
   apiBase: 'api/v1',
   negocio: {
-    nombre: 'Mi Negocio',
-    eslogan: 'Hecho con cariño, pensado para ti',
+    nombre: 'Manj-AR',
+    eslogan: 'Comida con pasión, comida con corazón',
     // Número de Naty (provisional hasta definir el del negocio).
     // Formato wa.me: lada de país + 10 dígitos, solo dígitos (México: 52 + 10 dígitos, sin el 1).
     whatsapp: '524731716071'
   },
   lealtad: {
     sellosParaRecompensa: 8,
-    recompensa: 'Un producto de cortesía'
+    recompensa: 'Un postre de cortesía'
   },
   moneda: 'MXN'
 };

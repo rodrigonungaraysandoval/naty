@@ -1,6 +1,6 @@
 /* Service worker del prototipo. Todas las rutas son RELATIVAS al scope (subcarpeta de GitHub Pages).
    Al cambiar cualquier archivo precacheado, subir VERSION para invalidar el caché. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-' + VERSION;
 
@@ -15,6 +15,8 @@ const SHELL_FILES = [
   'assets/vendor/fontawesome/webfonts/fa-solid-900.woff2',
   'assets/vendor/fontawesome/webfonts/fa-brands-400.woff2',
   'assets/vendor/fontawesome/webfonts/fa-regular-400.woff2',
+  'assets/img/manjar-wordmark.webp',
+  'assets/fonts/josefin-sans-600.woff2', 'assets/fonts/cormorant-garamond-500-italic.woff2',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/apple-touch-icon.png'
 ];
 const DATA_FILES = ['assets/data/productos.json'];
@@ -53,7 +55,7 @@ self.addEventListener('fetch', e => {
   // Código de la app (páginas, JS, CSS, manifest): RED PRIMERO con caché de respaldo.
   // Si el JS saliera del caché mientras el HTML llega fresco, tras un despliegue la primera
   // carga mezclaría versiones (HTML nuevo + JS viejo) y la pantalla quedaría rota.
-  const isVendorOrIcon = url.pathname.includes('/assets/vendor/') || url.pathname.includes('/assets/icons/');
+  const isVendorOrIcon = url.pathname.includes('/assets/vendor/') || url.pathname.includes('/assets/icons/') || url.pathname.includes('/assets/fonts/');
   if (!isVendorOrIcon) {
     e.respondWith(networkFirst(req));
     return;

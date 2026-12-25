@@ -11,8 +11,8 @@
   function renderShell() {
     const header = document.getElementById('app-header');
     if (header) {
-      header.innerHTML = '<a href="index.html" class="fw-bold fs-5"><i class="fas fa-store me-2" aria-hidden="true"></i>' +
-        esc(cfg.negocio.nombre) + '</a>';
+      header.innerHTML = '<a href="index.html" aria-label="' + esc(cfg.negocio.nombre) + ', inicio">' +
+        '<img src="assets/img/manjar-wordmark.webp" width="900" height="401" alt="' + esc(cfg.negocio.nombre) + '"></a>';
     }
     const nav = document.createElement('nav');
     nav.className = 'bottom-nav';
