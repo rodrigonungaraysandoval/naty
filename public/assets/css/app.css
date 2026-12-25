@@ -120,6 +120,10 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 600; color: 
 .stamp.on { border: 2px solid var(--green); background: var(--green); color: #fff; }
 .stamp.gift { border-color: var(--orange); color: var(--orange-text); }
 .stamp.gift.on { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+/* Reserva el alto de la tarjeta antes de que el JS pinte sellos y textos (evita CLS) */
+#regla { min-height: 3.9rem; }
+#sellos { min-height: 6.75rem; }
+#mensaje { min-height: 1.5rem; }
 .loyalty-card { background: #fff; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 2px 8px rgba(34, 103, 36, .08); }
 .demo-banner { background: var(--tint-orange); color: var(--ink); font-size: .8rem; text-align: center; padding: .25rem; border-bottom: 1px solid #ffd5c4; }
 
