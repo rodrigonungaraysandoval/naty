@@ -7,6 +7,7 @@
 > Convención de nombres: clases en PascalCase, archivos PHP con el nombre de la clase, tablas en snake_case plural.
 >
 > **Historial de ajustes al propio roadmap:**
+> - **2026-12-25 (noche):** se agrega a la Fase 0 un QR de muestra en la tarjeta y la pantalla demo `escanear.html`, para que Naty vea el flujo de sellos con QR que se construye de verdad en la Fase 5 (códigos de cliente reales, escaneo con cámara y validación en servidor).
 > - **2026-12-25 (tarde):** la Fase 0 se construye con datos provisionales (negocio genérico, paleta rosa provisional) en vez de esperar las definiciones de Naty; así valida estructura, instalación y offline, y el contenido se cambia después en un solo punto. Bootstrap y FontAwesome se sirven locales (no por CDN) por el requisito offline.
 > - **2026-12-25:** revisión inicial contra el Concepto v0.1. Cambios: (1) la Fase 0 pasa a tener
 >   prerrequisitos de negocio (giro, nombre, 3 funciones prioritarias) porque sin ellos el prototipo
@@ -82,13 +83,13 @@ Nota: el repositorio de GitHub Pages debe ser público o plan que lo permita, y 
 datos reales de clientes (términos de GitHub).
 
 Archivos:
-- `public/index.html`, `public/catalogo.html`, `public/carrito.html`, `public/tarjeta.html`
+- `public/index.html`, `public/catalogo.html`, `public/carrito.html`, `public/tarjeta.html`, `public/escanear.html` (demo: simula cómo Naty escanea el QR del cliente; la lectura real con cámara es de la Fase 5)
 - `public/assets/css/app.css`
 - `public/assets/js/app.js`
 - `public/assets/js/api.js` (modo `mock` / `real`)
 - `public/assets/js/store.js` (carrito local con localStorage/IndexedDB)
 - `public/assets/js/config.js` (contenido provisional: nombre, WhatsApp, regla de lealtad), `public/assets/js/pages.js` (lógica por pantalla)
-- `public/assets/vendor/` (Bootstrap 5 y FontAwesome 6 **locales**, para que funcionen sin conexión; no CDN)
+- `public/assets/vendor/` (Bootstrap 5, FontAwesome 6 y `qrcode-generator` (MIT, para el QR de muestra) **locales**, para que funcionen sin conexión; no CDN)
 - `public/assets/data/productos.json` (datos de ejemplo)
 - `public/manifest.json`
 - `public/sw.js` (rutas **relativas**)

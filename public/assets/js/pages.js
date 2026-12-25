@@ -120,6 +120,32 @@
       draw();
     },
 
+    escanear() {
+      const meta = cfg.lealtad.sellosParaRecompensa;
+      const box = $('resultado'), btn = $('escanear'), visor = $('visor');
+      btn.addEventListener('click', () => {
+        btn.disabled = true;
+        visor.classList.add('scanning');
+        box.className = 'alert alert-info mt-3';
+        box.textContent = 'Leyendo código…';
+        setTimeout(() => {
+          visor.classList.remove('scanning');
+          const payload = window.Store.qrPayload();           // lo que contiene el QR
+          const id = payload.split(':')[2];
+          if (window.Store.stamps() >= meta) {
+            box.className = 'alert alert-warning mt-3';
+            box.textContent = 'Cliente ' + id + ': la tarjeta ya está completa. Falta canjear la recompensa.';
+          } else {
+            window.Store.addStamp();
+            const n = window.Store.stamps();
+            box.className = 'alert alert-success mt-3';
+            box.textContent = 'Sello registrado a ' + id + ': ' + n + ' de ' + meta + (n >= meta ? '. ¡Ganó su recompensa!' : '.');
+          }
+          btn.disabled = false;
+        }, 1200);
+      });
+    },
+
     tarjeta() {
       const meta = cfg.lealtad.sellosParaRecompensa;
       function draw() {
@@ -131,6 +157,12 @@
         $('mensaje').textContent = n >= meta ? '¡Felicidades! Ya ganaste tu recompensa 🎉' : 'Te faltan ' + (meta - n) + ' sellos.';
         $('sellar').disabled = n >= meta;
       }
+      // QR de muestra con el código de cliente de demostración
+      const qr = qrcode(0, 'M');
+      qr.addData(window.Store.qrPayload());
+      qr.make();
+      $('qr').innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true, alt: 'Código QR de tu tarjeta de lealtad', title: 'Mi código QR' });
+      $('cliente-id').textContent = window.Store.clientId();
       $('sellar').addEventListener('click', () => window.Store.addStamp());
       $('reiniciar').addEventListener('click', () => window.Store.resetStamps());
       document.addEventListener('store:change', draw);

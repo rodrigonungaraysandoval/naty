@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Escanear (demo) · Mi Negocio</title>
+  <meta name="description" content="Prototipo de la app del negocio (datos de ejemplo).">
+  <meta name="theme-color" content="#b5446e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Negocio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="escanear">
+<div class="demo-banner">Prototipo de demostración · datos de ejemplo</div>
+<header id="app-header"></header>
+<main class="container py-3">
+  <h1 class="h4 mb-1">Vista de Naty: escanear</h1>
+  <p class="text-muted small">Demostración de cómo registrará Naty los sellos desde su celular. No usa la cámara: simula la lectura del QR de la tarjeta de este dispositivo.</p>
+  <div class="scanner mx-auto mb-3" id="visor" role="img" aria-label="Visor de la cámara (simulado)">
+    <div class="scanner-frame"></div>
+    <div class="scanner-line" id="linea"></div>
+    <i class="fas fa-camera scanner-icon" aria-hidden="true"></i>
+  </div>
+  <div class="d-grid gap-2">
+    <button id="escanear" class="btn btn-primary" type="button"><i class="fas fa-qrcode me-1" aria-hidden="true"></i>Simular escaneo del QR</button>
+  </div>
+  <div id="resultado" class="alert d-none mt-3" role="status" aria-live="polite"></div>
+  <p class="small mt-3"><a href="tarjeta.html"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver a mi tarjeta</a></p>
+</main>
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/qrcode/qrcode.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
