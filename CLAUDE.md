@@ -201,6 +201,9 @@ formularios web con cookie de sesión).
 - Rutas y caché del service worker **relativas**. Si se agrega un módulo nuevo, actualizar el
   caché de `sw.js` y la versión del caché en la misma tarea.
 - Cualquier cambio en la estructura de datos cacheada exige subir la versión del caché del SW.
+- El código de la app (HTML, JS, CSS, manifest) se sirve **red primero** con caché de respaldo; solo
+  librerías e íconos van caché primero. Evita mezclar HTML nuevo con JS viejo tras un despliegue
+  (hallazgo real en la Fase 0, 2026-12-25).
 
 ## Herramientas y patrones compartidos (dev-toolkit)
 
