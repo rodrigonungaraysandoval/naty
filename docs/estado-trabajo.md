@@ -4,7 +4,7 @@
 > sesiones anteriores. Solo la sección "Estado general" se actualiza en cada cierre relevante.
 
 ## Estado general
-- **Preparación del proyecto:** documentación base lista (2026-12-25). Aún no hay código ni repositorio Git.
+- **Preparación del proyecto:** documentación base lista (2026-12-25). Aún no hay código. Repositorio Git inicializado (ramas `main` y `develop`, sin remoto).
 - Fase 0 — Prototipo estático: PENDIENTE (faltan definiciones de negocio, ver abajo).
 - Fases 1–10: no iniciadas.
 
@@ -38,9 +38,10 @@ bitácora.
 - `docs/plantilla-inicio-proyecto-ia.md`: queda como documento de **referencia**; su contenido ya
   está incorporado en `CLAUDE.md`.
 - Creada esta bitácora.
+- Repositorio Git inicializado con ramas `main` y `develop` (commit inicial `9c6af1c`) y un `.gitignore` mínimo (`.env`, `/vendor/`, `/storage/logs/`, `/storage/uploads/`). Sin remoto todavía: se creará a nombre de la dueña (necesario para GitHub Pages en la Fase 0).
 
 ### Archivos modificados
-`CLAUDE.md`, `docs/02_Esquema_de_Trabajo_por_Fases.md`, `docs/estado-trabajo.md` (nuevo).
+`CLAUDE.md`, `docs/02_Esquema_de_Trabajo_por_Fases.md`, `docs/estado-trabajo.md` (nuevo), `.gitignore` (nuevo).
 
 ### Migraciones ejecutadas
 Ninguna.
