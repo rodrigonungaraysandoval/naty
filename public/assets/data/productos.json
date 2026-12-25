@@ -1,0 +1,17 @@
+{
+  "categorias": [
+    { "id": 1, "nombre": "Favoritos", "icono": "fa-heart" },
+    { "id": 2, "nombre": "Especiales", "icono": "fa-star" },
+    { "id": 3, "nombre": "Servicios", "icono": "fa-hand-sparkles" }
+  ],
+  "productos": [
+    { "id": 1, "categoria_id": 1, "nombre": "Producto de ejemplo 1", "descripcion": "Descripción breve del producto. Se reemplaza al definir el giro.", "precio": 80, "icono": "fa-cookie-bite", "estado": "activo" },
+    { "id": 2, "categoria_id": 1, "nombre": "Producto de ejemplo 2", "descripcion": "Otro producto de muestra para probar el catálogo.", "precio": 120, "icono": "fa-mug-hot", "estado": "activo" },
+    { "id": 3, "categoria_id": 1, "nombre": "Producto de ejemplo 3", "descripcion": "Producto de muestra con precio intermedio.", "precio": 150, "icono": "fa-cake-candles", "estado": "activo" },
+    { "id": 4, "categoria_id": 2, "nombre": "Especial de temporada", "descripcion": "Edición limitada de muestra.", "precio": 220, "icono": "fa-gift", "estado": "activo" },
+    { "id": 5, "categoria_id": 2, "nombre": "Paquete para compartir", "descripcion": "Paquete de muestra para varias personas.", "precio": 350, "icono": "fa-box-open", "estado": "activo" },
+    { "id": 6, "categoria_id": 2, "nombre": "Producto agotado (muestra)", "descripcion": "Así se ve un producto sin existencias.", "precio": 99, "icono": "fa-ban", "estado": "agotado" },
+    { "id": 7, "categoria_id": 3, "nombre": "Servicio de ejemplo", "descripcion": "Servicio con duración. Aplica solo si el giro lo requiere.", "precio": 300, "icono": "fa-spa", "estado": "activo", "duracion_min": 60 },
+    { "id": 8, "categoria_id": 3, "nombre": "Servicio express", "descripcion": "Versión corta del servicio de muestra.", "precio": 180, "icono": "fa-wand-magic-sparkles", "estado": "activo", "duracion_min": 30 }
+  ]
+}
