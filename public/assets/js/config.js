@@ -7,7 +7,8 @@ window.APP_CONFIG = {
   negocio: {
     nombre: 'Mi Negocio',
     eslogan: 'Hecho con cariño, pensado para ti',
-    // [DEFINIR] número real con lada de país, solo dígitos (ej. 521XXXXXXXXXX)
+    // PRUEBA: número del desarrollador. [DEFINIR] reemplazar por el de Naty antes de que lo pruebe.
+    // Formato wa.me: lada de país + 10 dígitos, solo dígitos (México: 52 + 10 dígitos, sin el 1).
     whatsapp: '5210000000000'
   },
   lealtad: {
