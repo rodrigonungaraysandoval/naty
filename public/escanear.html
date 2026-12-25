@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Escanear (demo) · Manj-AR</title>
-  <meta name="description" content="Manj-AR: comida con pasión, comida con corazón. Prototipo de la app (datos de ejemplo).">
+  <title>Vista de Naty · Manj-AR</title>
+  <meta name="description" content="Manj-AR: ensaladas, postres y bebidas. Comida con pasión, comida con corazón. Prototipo (datos de ejemplo).">
   <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icons/icon-192.png">
@@ -13,30 +13,62 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Manj-AR">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="assets/fonts/josefin-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body data-page="escanear">
-<div class="demo-banner">Prototipo de demostración · datos de ejemplo</div>
+<div class="demo-banner">Prototipo de demostración · datos y precios de ejemplo</div>
 <header id="app-header"></header>
 <main class="container py-3">
-  <h1 class="h4 mb-1">Vista de Naty: escanear</h1>
-  <p class="text-muted small">Demostración de cómo registrará Naty los sellos desde su celular. No usa la cámara: simula la lectura del QR de la tarjeta de este dispositivo.</p>
+  <h1 class="h4 mb-1">Vista de Naty (demo)</h1>
+  <p class="text-muted small">Así registrará Naty las compras desde su celular. No usa la cámara: simula la lectura del QR de la tarjeta de este dispositivo.</p>
+
   <div class="scanner mx-auto mb-3" id="visor" role="img" aria-label="Visor de la cámara (simulado)">
     <div class="scanner-frame"></div>
-    <div class="scanner-line" id="linea"></div>
+    <div class="scanner-line"></div>
     <i class="fas fa-camera scanner-icon" aria-hidden="true"></i>
   </div>
-  <div class="d-grid gap-2">
-    <button id="escanear" class="btn btn-primary" type="button"><i class="fas fa-qrcode me-1" aria-hidden="true"></i>Simular escaneo del QR</button>
+  <div class="d-grid gap-2 mb-2">
+    <button id="escanear" class="btn btn-primary" type="button"><i class="fas fa-qrcode me-1" aria-hidden="true"></i>Simular escaneo del QR del cliente</button>
   </div>
-  <div id="resultado" class="alert d-none mt-3" role="status" aria-live="polite"></div>
+  <div id="resultado" class="d-none" role="status" aria-live="polite"></div>
+
+  <section id="cliente-panel" class="promo mt-3 d-none" aria-label="Cliente">
+    <p id="cliente-info" class="mb-2"></p>
+    <div id="cumple-aviso" class="alert alert-warning py-2 d-none"><i class="fas fa-cake-candles me-1" aria-hidden="true"></i>¡Hoy es su cumpleaños! Entrégale su detalle.</div>
+    <div id="compra-panel">
+      <label for="monto" class="form-label fw-bold">Monto de la compra ($)</label>
+      <div class="input-group mb-2">
+        <span class="input-group-text">$</span>
+        <input id="monto" type="number" inputmode="decimal" min="1" step="0.5" class="form-control" placeholder="0.00">
+        <button id="registrar" class="btn btn-primary" type="button">Registrar compra</button>
+      </div>
+      <p class="small text-muted mb-0">Desde $50 suma 1 sello. El monto queda en el corte del día.</p>
+    </div>
+    <div id="canje-panel" class="d-none">
+      <p class="fw-bold mb-2"><i class="fas fa-gift me-1" aria-hidden="true"></i>Completó sus 8 sellos. ¿Qué elige?</p>
+      <div class="d-grid gap-2">
+        <button id="canje-producto" class="btn btn-accent" type="button">Cualquier producto gratis</button>
+        <button id="canje-descuento" class="btn btn-accent" type="button">50 % en su siguiente compra</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="corte mt-4" aria-labelledby="t-corte">
+    <h2 class="h5" id="t-corte"><i class="fas fa-cash-register me-1" aria-hidden="true"></i>Corte del día</h2>
+    <p class="mb-1"><span class="big" id="corte-total">$0.00</span> <span class="text-muted">en <span id="corte-n">0</span> compras registradas hoy</span></p>
+    <ul class="sale-list list-unstyled mb-3" id="corte-lista"></ul>
+    <label for="efectivo" class="form-label fw-bold">Efectivo en caja chica ($)</label>
+    <input id="efectivo" type="number" inputmode="decimal" min="0" step="0.5" class="form-control" placeholder="Cuenta tu efectivo y compáralo">
+    <div id="corte-resultado" class="d-none" role="status" aria-live="polite"></div>
+    <button id="borrar-ventas" class="btn btn-outline-secondary btn-sm mt-3" type="button">Borrar ventas de prueba</button>
+  </section>
   <p class="small mt-3"><a href="tarjeta.html"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver a mi tarjeta</a></p>
 </main>
 <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="assets/vendor/qrcode/qrcode.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/api.js"></script>
