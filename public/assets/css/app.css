@@ -7,6 +7,8 @@
   --bs-primary: var(--brand);
   --bs-primary-rgb: 181, 68, 110;
   --bs-link-color: var(--brand);
+  --bs-link-color-rgb: 181, 68, 110;
+  --bs-link-hover-color-rgb: 143, 51, 85;
   --bs-link-hover-color: var(--brand-dark);
 }
 body { color: var(--ink); background: #fffafc; padding-bottom: 5rem; }
@@ -16,13 +18,14 @@ body { color: var(--ink); background: #fffafc; padding-bottom: 5rem; }
 .btn-outline-primary { --bs-btn-color: var(--brand); --bs-btn-border-color: var(--brand);
   --bs-btn-hover-bg: var(--brand); --bs-btn-hover-border-color: var(--brand);
   --bs-btn-active-bg: var(--brand); --bs-btn-active-border-color: var(--brand); }
-.app-header { background: var(--brand); color: #fff; }
-.app-header a { color: #fff; text-decoration: none; }
+/* Alto fijo: el contenido se inyecta por JS y no debe desplazar la página (CLS) */
+#app-header { background: var(--brand); color: #fff; min-height: 3.75rem; display: flex; align-items: center; padding: 0 1rem; }
+#app-header a { color: #fff; text-decoration: none; }
 .hero { background: linear-gradient(135deg, var(--brand), #d9708f); color: #fff; border-radius: 1rem; }
 .prod-card { border: 0; border-radius: 1rem; box-shadow: 0 2px 10px rgba(43, 34, 48, .08); }
 .prod-thumb { height: 7rem; display: flex; align-items: center; justify-content: center;
   background: var(--brand-soft); color: var(--brand); font-size: 2.5rem; border-radius: 1rem 1rem 0 0; }
-.prod-card.agotado { opacity: .6; }
+.prod-card.agotado .prod-thumb { opacity: .55; }
 .cat-chips { overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .cat-chips::-webkit-scrollbar { display: none; }
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030; background: #fff;
@@ -37,3 +40,12 @@ body { color: var(--ink); background: #fffafc; padding-bottom: 5rem; }
 .stamp.on { border: 2px solid var(--brand); background: var(--brand); color: #fff; }
 .loyalty-card { background: #fff; border-radius: 1rem; box-shadow: 0 2px 12px rgba(43, 34, 48, .1); }
 .demo-banner { background: #fff3cd; color: #664d03; font-size: .8rem; text-align: center; padding: .25rem; }
+
+/* Reserva de espacio para listas que se rellenan por JS (evita saltos de diseño) */
+#destacados { min-height: 26rem; }
+#lista { min-height: 20rem; }
+/* Avisos de instalación: flotan sobre el contenido, no lo empujan */
+.install-toast { position: fixed; left: .75rem; right: .75rem; bottom: 4.75rem; z-index: 1040;
+  background: #fff; border: 1px solid #eadfe5; border-radius: 1rem; padding: .75rem 2.5rem .75rem .9rem;
+  box-shadow: 0 4px 18px rgba(43, 34, 48, .18); }
+.install-toast .btn-close { position: absolute; top: .6rem; right: .6rem; }
