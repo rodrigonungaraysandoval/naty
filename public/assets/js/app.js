@@ -11,7 +11,6 @@
   function renderShell() {
     const header = document.getElementById('app-header');
     if (header) {
-      header.className = 'app-header py-3 px-3';
       header.innerHTML = '<a href="index.html" class="fw-bold fs-5"><i class="fas fa-store me-2" aria-hidden="true"></i>' +
         esc(cfg.negocio.nombre) + '</a>';
     }

@@ -8,12 +8,12 @@
     return 'https://wa.me/' + cfg.negocio.whatsapp + '?text=' + encodeURIComponent(text);
   }
 
-  function productCard(p) {
+  function productCard(p, h = 3) {
     const agotado = p.estado === 'agotado';
     return '<div class="col-6"><div class="card prod-card h-100' + (agotado ? ' agotado' : '') + '">' +
       '<div class="prod-thumb"><i class="fas ' + esc(p.icono) + '" aria-hidden="true"></i></div>' +
       '<div class="card-body d-flex flex-column p-3">' +
-      '<h3 class="h6 mb-1">' + esc(p.nombre) + '</h3>' +
+      '<h' + h + ' class="h6 mb-1">' + esc(p.nombre) + '</h' + h + '>' +
       '<p class="small text-muted flex-grow-1 mb-2">' + esc(p.descripcion) + '</p>' +
       '<div class="d-flex justify-content-between align-items-center"><strong>' + fmt(p.precio) + '</strong>' +
       (agotado ? '<span class="badge text-bg-secondary">Agotado</span>' :
@@ -59,7 +59,7 @@
         const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const list = productos.filter(p => (!cat || p.categoria_id === cat) &&
           (!q || norm(p.nombre + ' ' + p.descripcion).includes(norm(q))));
-        $('lista').innerHTML = list.map(productCard).join('');
+        $('lista').innerHTML = list.map(p => productCard(p, 2)).join('');
         $('vacio').classList.toggle('d-none', list.length > 0);
       }
       $('chips').addEventListener('click', e => {
@@ -138,5 +138,8 @@
     }
   };
 
-  document.addEventListener('DOMContentLoaded', () => views[page] && views[page]());
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-close-toast]').forEach(b => b.addEventListener('click', () => b.closest('.install-toast').classList.add('d-none')));
+    if (views[page]) views[page]();
+  });
 })();
