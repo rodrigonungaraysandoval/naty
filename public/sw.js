@@ -1,6 +1,6 @@
 /* Service worker del prototipo. Todas las rutas son RELATIVAS al scope (subcarpeta de GitHub Pages).
    Al cambiar cualquier archivo precacheado, subir VERSION para invalidar el caché. */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-' + VERSION;
 
