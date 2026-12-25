@@ -155,3 +155,8 @@ Ninguna.
 1. Publicar en `develop`, correr Lighthouse y la prueba en el sitio real.
 2. Naty valida el prototipo y responde las preguntas abiertas (`03_…` §9).
 3. Probar instalación en Android e iPhone reales.
+
+### Cierre de la sesión 3 — verificación en el sitio publicado
+- Publicado en `develop` (SW v8 y luego v9). Prueba e2e contra https://rodrigonungaraysandoval.github.io/naty/: Todo OK.
+- Lighthouse móvil (SEO / Accesib. / Buenas prácticas = 100 en las 6 pantallas). Rendimiento: inicio 100, menú 98, carrito 99, registro 100, escanear 100; **tarjeta 81** (CLS 0,32: la tarjeta se pintaba por JS y empujaba el contenido; no se reproducía en local sin throttling). Corregido reservando el alto de la tarjeta (SW v9) → **90–92**. Metas del Concepto cumplidas.
+- Sigue pendiente: fusionar a `main` (agregar `main` al entorno `github-pages`), instalación en celulares reales, validación de Naty.
