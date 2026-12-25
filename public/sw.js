@@ -1,6 +1,6 @@
 /* Service worker del prototipo. Todas las rutas son RELATIVAS al scope (subcarpeta de GitHub Pages).
    Al cambiar cualquier archivo precacheado, subir VERSION para invalidar el caché. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-' + VERSION;
 
@@ -50,14 +50,33 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Páginas: red primero; si falla, caché y por último la página offline
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('offline.html')))
-    );
+  // Código de la app (páginas, JS, CSS, manifest): RED PRIMERO con caché de respaldo.
+  // Si el JS saliera del caché mientras el HTML llega fresco, tras un despliegue la primera
+  // carga mezclaría versiones (HTML nuevo + JS viejo) y la pantalla quedaría rota.
+  const isVendorOrIcon = url.pathname.includes('/assets/vendor/') || url.pathname.includes('/assets/icons/');
+  if (!isVendorOrIcon) {
+    e.respondWith(networkFirst(req));
     return;
   }
 
-  // Resto de estáticos: caché primero
+  // Librerías e íconos (no cambian entre despliegues): caché primero
   e.respondWith(caches.match(req).then(r => r || fetch(req)));
 });
+
+async function networkFirst(req) {
+  const cache = await caches.open(SHELL);
+  try {
+    // Con red lenta no esperar para siempre: a los 4 s se sirve lo guardado
+    const res = await Promise.race([
+      fetch(req, { cache: 'no-cache' }),   // revalida siempre (GitHub Pages cachea 10 min)
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))
+    ]);
+    if (res.ok) cache.put(req, res.clone());
+    return res;
+  } catch (err) {
+    const cached = await caches.match(req, { ignoreSearch: req.mode === 'navigate' });
+    if (cached) return cached;
+    if (req.mode === 'navigate') return caches.match('offline.html');
+    throw err;
+  }
+}
