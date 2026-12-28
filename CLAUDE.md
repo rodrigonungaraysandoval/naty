@@ -1,6 +1,6 @@
-# naty — PWA para el negocio de Naty: Manj-AR
+# manjar — PWA para el negocio de Naty: Manj-AR
 
-> `naty` es el nombre de la carpeta/repositorio. El negocio de Naty se llama **Manj-AR** (lema: *Comida con
+> `manjar` es el nombre de la carpeta; el repositorio de GitHub sigue llamándose `naty`. El negocio de Naty se llama **Manj-AR** (lema: *Comida con
 > pasión, comida con corazón*); giro **comida** (ensaladas, postres, bebidas) para universitarios, vendida en el
 > pasillo emprendedor de la DCEA GTO. Modelo de negocio en `docs/03_Modelo_de_Negocio_Manjar.md`. El dominio aún
 > no está definido (`[DEFINIR]`).
@@ -38,7 +38,7 @@ técnico, usa el panel desde el celular). Clientes finales: uso predominante en 
 ## Arquitectura del proyecto
 
 ```
-naty/
+manjar/
 ├── public/            # Punto de entrada (único directorio expuesto)
 │   ├── index.php      # Front controller
 │   ├── .htaccess      # Rewrite + cabeceras de seguridad

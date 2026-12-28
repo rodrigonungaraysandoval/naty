@@ -1,4 +1,4 @@
-# Bitácora de trabajo — naty (PWA para negocio emprendedor)
+# Bitácora de trabajo — manjar (PWA para negocio emprendedor)
 
 > Documento acumulativo: cada sesión se agrega como entrada nueva, nunca se borra el contenido de
 > sesiones anteriores. Solo la sección "Estado general" se actualiza en cada cierre relevante.
@@ -160,3 +160,10 @@ Ninguna.
 - Publicado en `develop` (SW v8 y luego v9). Prueba e2e contra https://rodrigonungaraysandoval.github.io/naty/: Todo OK.
 - Lighthouse móvil (SEO / Accesib. / Buenas prácticas = 100 en las 6 pantallas). Rendimiento: inicio 100, menú 98, carrito 99, registro 100, escanear 100; **tarjeta 81** (CLS 0,32: la tarjeta se pintaba por JS y empujaba el contenido; no se reproducía en local sin throttling). Corregido reservando el alto de la tarjeta (SW v9) → **90–92**. Metas del Concepto cumplidas.
 - Sigue pendiente: fusionar a `main` (agregar `main` al entorno `github-pages`), instalación en celulares reales, validación de Naty.
+
+## Sesión 4 — Renombrado de la carpeta a `manjar` (2026-12-28)
+
+- La carpeta local pasó de `naty` a `manjar` (antes `C:\xampp\htdocs\naty`). Verificado: git, memoria, historial de conversación y VS Code.
+- Textos actualizados en `CLAUDE.md` y en el título de esta bitácora.
+- **No se renombran** el repositorio de GitHub (`naty`), la dirección de GitHub Pages ni el prefijo `naty:sello:` del QR simulado: cambiar la dirección publicada rompería enlaces y QR existentes.
+- `qr-prueba.png` (salida de la prueba e2e, subida por error) sale del control de versiones y queda en `.gitignore`.
